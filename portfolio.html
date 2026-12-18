@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kupim Digital — sites autorais, experiências digitais e soluções sob medida.">
   <meta name="theme-color" content="#171713">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Kupim Digital">
+  <meta property="og:title" content="+ Kupim — sites com presença">
+  <meta property="og:description" content="Sites autorais, experiências digitais e soluções sob medida.">
+  <meta property="og:image" content="https://allanlauzid.github.io/kupimdigital.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>+ Kupim — um portfólio da Kupim Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +37,8 @@
     </button>
     <nav class="nav" aria-label="Navegação principal" data-nav>
       <a href="#projetos">Projetos</a>
-      <a href="#laboratorio">Laboratório</a>
+      <a href="#apresentacoes">Apresentações</a>
+      <a href="#aluisio">Aluísio</a>
       <a href="#sobre">Sobre</a>
       <a class="nav-cta" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
     </nav>
@@ -67,40 +80,31 @@
         <h2 id="projects-title">Cada projeto pede<br>uma resposta diferente.</h2>
         <div class="projects-intro-side">
           <p>Estratégia, visual e tecnologia se adaptam ao contexto — nunca o contrário.</p>
-          <nav class="project-jump" aria-label="Escolha um projeto">
-            <div class="project-jump-head">
-              <span>Ir para um projeto</span>
-              <div>
-                <button type="button" data-project-scroll="-1" aria-label="Ver projetos anteriores">←</button>
-                <button type="button" data-project-scroll="1" aria-label="Ver próximos projetos">→</button>
-              </div>
-            </div>
-            <div class="project-jump-track" data-project-track tabindex="0">
-              <a class="project-jump-card" href="#projeto-aria" data-project-link="projeto-aria" aria-current="true">
-                <span class="project-thumb"><img src="assets/aria-hero.avif" alt=""></span>
-                <span class="project-thumb-meta"><b>Instituto ARIA</b><small>Site institucional</small></span>
-              </a>
-              <a class="project-jump-card" href="#projeto-favorite-bags" data-project-link="projeto-favorite-bags">
-                <span class="project-thumb project-thumb-bags"><img src="assets/favorite-bags.jpg" alt=""></span>
-                <span class="project-thumb-meta"><b>My Favorite Bags</b><small>Catálogo digital</small></span>
-              </a>
-              <a class="project-jump-card" href="#projeto-kettlebell" data-project-link="projeto-kettlebell">
-                <span class="project-thumb project-thumb-kb"><img src="assets/kettlebell.webp" alt=""></span>
-                <span class="project-thumb-meta"><b>Kettlebell Sport</b><small>Site oficial do evento</small></span>
-              </a>
-              <a class="project-jump-card" href="#projeto-sala-estudo" data-project-link="projeto-sala-estudo">
-                <span class="project-thumb project-thumb-study"><img src="assets/study-mascot.svg" alt=""></span>
-                <span class="project-thumb-meta"><b>Sala de Estudo</b><small>Site educacional</small></span>
-              </a>
-              <a class="project-jump-card" href="#projeto-calendario" data-project-link="projeto-calendario">
-                <span class="project-thumb project-thumb-calendar"><i></i><i></i><i></i></span>
-                <span class="project-thumb-meta"><b>Calendário Editorial</b><small>Ferramenta de conteúdo</small></span>
-              </a>
-            </div>
-          </nav>
+          <div class="view-toggle" role="group" aria-label="Como ver os projetos">
+            <span>Ver os projetos</span>
+            <button type="button" data-view-button="full" aria-pressed="true"><i aria-hidden="true"></i>Tela cheia</button>
+            <button type="button" data-view-button="compact" aria-pressed="false"><i aria-hidden="true"></i>Compacto</button>
+          </div>
+          <div class="launcher-slot" data-launcher-slot>
+            <noscript>
+              <ul class="launcher-nojs">
+                <li><a href="#projeto-aria">Instituto ARIA</a></li>
+                <li><a href="#projeto-favorite-bags">My Favorite Bags</a></li>
+                <li><a href="#projeto-kettlebell">Kettlebell Sport</a></li>
+                <li><a href="#projeto-sala-estudo">Sala de Estudo</a></li>
+                <li><a href="#projeto-mellum">Mellum</a></li>
+                <li><a href="#projeto-bourbon">Bourbon Nutrição</a></li>
+                <li><a href="#projeto-braufonet">BRAUFONET</a></li>
+                <li><a href="#projeto-avcb">AVCB Pernambuco e Paraíba</a></li>
+                <li><a href="#apresentacoes">Apresentações</a></li>
+                <li><a href="#aluisio">Aluísio Gondim</a></li>
+              </ul>
+            </noscript>
+          </div>
         </div>
       </div>
 
+      <div class="cases" data-cases>
       <article class="case case-aria reveal" id="projeto-aria">
         <div class="case-visual">
           <div class="browser-frame">
@@ -160,13 +164,19 @@
 
       <article class="case case-bags case-study reveal" id="projeto-sala-estudo">
         <div class="case-copy">
-          <div class="case-index"><span>Case 04</span><span>Sala de Estudo</span></div>
+          <div class="case-index"><span>Case 04</span><span>Sala de Estudo + Calendário</span></div>
           <h3>Informação clara para escolher o apoio escolar certo.</h3>
           <p>Site da Profª Rubia Lima para apresentar o reforço em todas as disciplinas, aulas flexíveis, preparação para SSA e ENEM, dúvidas frequentes e contato direto pelo WhatsApp.</p>
           <ul class="tags" aria-label="Características do projeto">
-            <li>Site educacional</li><li>Conteúdo responsivo</li><li>Perguntas frequentes</li><li>Contato pelo WhatsApp</li>
+            <li>Site educacional</li><li>Perguntas frequentes</li><li>Contato pelo WhatsApp</li><li>Calendário editorial</li>
           </ul>
           <a class="text-link" href="https://allanlauzid.github.io/site-saladeestudo/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+          <div class="case-tool">
+            <span class="case-tool-label">Ferramenta inserida no projeto</span>
+            <strong>Calendário Editorial</strong>
+            <p>Espaço de trabalho da Sala de Estudo para planejar campanhas e posts em lista, Kanban e calendário, com filtros, revisões, histórico, anexos e fluxo de aprovação.</p>
+            <a class="text-link" href="https://allanlauzid.github.io/site-calendario-saladeestudo/" target="_blank" rel="noopener">Abrir a ferramenta <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="case-visual">
           <div class="browser-frame browser-tall">
@@ -180,14 +190,8 @@
               <img class="study-mascot" src="assets/study-mascot.svg" alt="Aluno estudando, mascote da Sala de Estudo">
             </div>
           </div>
-          <span class="case-stamp case-stamp-dark case-stamp-study">Educação<br>com estratégia</span>
-        </div>
-      </article>
-
-      <article class="case case-calendar reveal" id="projeto-calendario">
-        <div class="case-visual">
-          <div class="browser-frame">
-            <div class="browser-top"><span></span><span></span><span></span><em>allanlauzid.github.io/site-calendario-saladeestudo</em></div>
+          <div class="browser-frame tool-window" aria-hidden="true">
+            <div class="browser-top"><span></span><span></span><span></span><em>Calendário Editorial</em></div>
             <div class="calendar-preview" aria-hidden="true">
               <div class="calendar-preview-head">
                 <div><i></i><strong>Calendário Editorial</strong></div>
@@ -208,53 +212,168 @@
               </div>
             </div>
           </div>
-          <span class="case-stamp case-stamp-calendar">Planejar<br>revisar<br>organizar</span>
-        </div>
-        <div class="case-copy">
-          <div class="case-index"><span>Case 05</span><span>Calendário Editorial</span></div>
-          <h3>Um espaço de trabalho para organizar conteúdo antes de publicar.</h3>
-          <p>Ferramenta editorial da Sala de Estudo para planejar campanhas e posts em lista, Kanban e calendário, com filtros, revisões, histórico, anexos e fluxo de aprovação.</p>
-          <ul class="tags" aria-label="Características do projeto">
-            <li>Planejamento editorial</li><li>Kanban de conteúdo</li><li>Calendário de posts</li><li>Revisão colaborativa</li>
-          </ul>
-          <a class="text-link" href="https://allanlauzid.github.io/site-calendario-saladeestudo/" target="_blank" rel="noopener">Visitar a ferramenta <span aria-hidden="true">↗</span></a>
+          <span class="case-stamp case-stamp-dark case-stamp-study">Educação<br>com estratégia</span>
         </div>
       </article>
+
+      <article class="case case-mellum reveal" id="projeto-mellum">
+        <div class="case-visual">
+          <div class="browser-frame browser-wide">
+            <div class="browser-top"><span></span><span></span><span></span><em>Mellum — portfólio imersivo</em></div>
+            <img src="assets/mellum.webp" alt="Abertura do portfólio da Mellum Engenharia de Incêndio, com a marca sobre a fachada" loading="lazy">
+          </div>
+          <span class="case-stamp case-stamp-mellum">Identidade<br>em escala</span>
+        </div>
+        <div class="case-copy">
+          <div class="case-index"><span>Case 05</span><span>Mellum Engenharia de Incêndio</span></div>
+          <h3>Uma marca de engenharia apresentada como quem entra no prédio.</h3>
+          <p>Portfólio imersivo da identidade visual da Mellum, empresa de projetos de segurança contra incêndio: a marca, a aplicação em fachada e o escopo dos serviços, definido conforme a necessidade de cada edificação.</p>
+          <ul class="tags" aria-label="Características do projeto">
+            <li>Identidade visual</li><li>Portfólio imersivo</li><li>Engenharia de incêndio</li><li>Design responsivo</li>
+          </ul>
+          <a class="text-link" href="https://kupimdigital.github.io/portfolio_mellum_engenharia/" target="_blank" rel="noopener">Visitar o portfólio <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="case case-bags case-bourbon reveal" id="projeto-bourbon">
+        <div class="case-copy">
+          <div class="case-index"><span>Case 06</span><span>Bourbon Nutrição</span></div>
+          <h3>Uma marca de nutrição com cara de acolhimento, não de dieta.</h3>
+          <p>Portal de comunicação 2027 da Bourbon Nutrição: o universo da marca em formato imersivo e um cronograma de conteúdo com Reels, carrosséis e posts, que leva ao aplicativo de edição da planilha.</p>
+          <ul class="tags" aria-label="Características do projeto">
+            <li>Identidade visual</li><li>Portfólio imersivo</li><li>Cronograma de conteúdo</li><li>Área de edição</li>
+          </ul>
+          <a class="text-link" href="https://kupimdigital.github.io/bourbon_nutricao/" target="_blank" rel="noopener">Visitar o portal <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-visual">
+          <div class="browser-frame browser-wide">
+            <div class="browser-top"><span></span><span></span><span></span><em>Bourbon Nutrição — portal 2027</em></div>
+            <img src="assets/bourbon.webp" alt="Abertura do portal da Bourbon Nutrição, em verde e terracota, com retrato do nutricionista" loading="lazy">
+          </div>
+          <span class="case-stamp case-stamp-dark case-stamp-bourbon">Marca<br>+ conteúdo</span>
+        </div>
+      </article>
+
+      <article class="case case-braufonet reveal" id="projeto-braufonet">
+        <div class="case-visual">
+          <div class="browser-frame browser-wide">
+            <div class="browser-top"><span></span><span></span><span></span><em>BRAUFONET — Brazil UFO Network</em></div>
+            <img src="assets/braufonet.webp" alt="Abertura do site da BRAUFONET: a marca dourada sobre um céu estrelado, com o menu de setores embaixo" loading="lazy">
+          </div>
+          <span class="case-stamp case-stamp-dark case-stamp-braufonet">Navegação<br>espacial</span>
+          <span class="dev-stamp" role="note"><span>Em<br>desenvolvimento</span></span>
+        </div>
+        <div class="case-copy">
+          <div class="case-index"><span>Case 07</span><span>BRAUFONET</span></div>
+          <h3>Uma rede de ufologia que se visita como quem viaja pelo espaço.</h3>
+          <p>Site da BRAUFONET, rede nascida no Recife em 2018: a navegação acontece por setores do universo, e cada um leva a um assunto, como eventos, vídeos e entrevistas, palestrantes, loja, cadastro de membros e contato.</p>
+          <ul class="tags" aria-label="Características do projeto">
+            <li>Navegação por setores</li><li>Eventos e calendário</li><li>Loja</li><li>Cadastro de membros</li>
+          </ul>
+          <a class="text-link" href="https://kupimdigital.github.io/braufonet/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="case case-bags case-avcb reveal" id="projeto-avcb">
+        <div class="case-copy">
+          <div class="case-index"><span>Case 08</span><span>Sá Moraes Engenharia · AVCB</span></div>
+          <h3>Um site para cada estado, para ser a resposta de quem procura AVCB ali.</h3>
+          <p>A Sá Moraes atende Pernambuco e Paraíba, e cada estado tem seu Corpo de Bombeiros e seu jeito de pedir o AVCB. Em vez de um site único, cada público ganhou o seu, pensado para ser encontrado no Google por quem busca exatamente aquilo.</p>
+          <div class="strategy">
+            <span>A estratégia de busca</span>
+            <ol>
+              <li><b>01</b> Um termo, um estado: quem pesquisa “AVCB Pernambuco” ou “AVCB Paraíba” chega a uma página feita para essa pesquisa.</li>
+              <li><b>02</b> Sinais locais: título, descrição e H1 com o nome do estado e do órgão (CBMPE e CBMPB), mais os serviços oficiais de cada Corpo de Bombeiros.</li>
+              <li><b>03</b> Conteúdo que responde à dúvida: o que o serviço contempla, o que informar no primeiro atendimento e notícias sobre segurança contra incêndio no estado.</li>
+              <li><b>04</b> Contato direto: WhatsApp e chatbot em cada site, para o interessado falar com um técnico ou reunir seus dados.</li>
+            </ol>
+          </div>
+          <ul class="tags" aria-label="Características do projeto">
+            <li>Presença no Google</li><li>Um site por estado</li><li>Chatbot</li><li>WhatsApp</li>
+          </ul>
+          <div class="case-links">
+            <a class="text-link" href="https://avcbpernambuco.com.br/" target="_blank" rel="noopener">AVCB Pernambuco <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://avcbparaiba.com.br/" target="_blank" rel="noopener">AVCB Paraíba <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-visual">
+          <div class="serp" aria-label="Como cada site aparece na busca">
+            <div class="serp-card">
+              <span class="serp-url">avcbpernambuco.com.br</span>
+              <strong>AVCB Pernambuco | Regularização no CBMPE | Sá Moraes</strong>
+              <p>Assessoria para obtenção e renovação do AVCB, com diagnóstico, documentos, adequações e acompanhamento junto ao CBMPE.</p>
+            </div>
+            <div class="serp-card">
+              <span class="serp-url">avcbparaiba.com.br</span>
+              <strong>AVCB Paraíba | Regularização no CBMPB | Sá Moraes Engenharia</strong>
+              <p>Assessoria técnica para obtenção, renovação e regularização do AVCB na Paraíba: diagnóstico, projeto, documentação, adequações e acompanhamento junto ao CBMPB.</p>
+            </div>
+          </div>
+          <span class="case-stamp case-stamp-dark case-stamp-avcb">Um estado<br>por busca</span>
+        </div>
+      </article>
+    </div>
     </section>
 
-    <section class="lab" id="laboratorio" aria-labelledby="lab-title">
+    <section class="decks" id="apresentacoes" aria-labelledby="decks-title">
+      <div class="decks-head reveal">
+        <p class="eyebrow">Apresentações</p>
+        <h2 id="decks-title">Quando a ideia<br>precisa de palco.</h2>
+        <p>Apresentações interativas que abrem no navegador, com painel para o apresentador e instalação como aplicativo — feitas para projetar em eventos e continuar funcionando no celular.</p>
+      </div>
+      <div class="deck-list">
+        <article class="deck reveal" id="apresentacao-piaui" data-project-target>
+          <img class="deck-icon" src="assets/icons/ufopiaui.webp" alt="" width="132" height="132" loading="lazy">
+          <div class="deck-copy">
+            <div class="case-index"><span>Apresentação 01</span><span>Evento · 2026</span></div>
+            <h3>UFOPiauí 2026</h3>
+            <p>O fenômeno UFO e a expansão da consciência: apresentação de palestra com abertura cinematográfica, mídia em tela cheia e instalação como aplicativo.</p>
+            <ul class="tags" aria-label="Características da apresentação">
+              <li>Tela cheia</li><li>Instalável</li><li>Para palco</li>
+            </ul>
+            <a class="text-link" href="https://kupimdigital.github.io/apresentacao_piaui/" target="_blank" rel="noopener">Abrir apresentação <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="deck reveal" id="apresentacao-cbu" data-project-target>
+          <img class="deck-icon" src="assets/icons/cbu.webp" alt="" width="132" height="132" loading="lazy">
+          <div class="deck-copy">
+            <div class="case-index"><span>Apresentação 02</span><span>Evento · 2026</span></div>
+            <h3>CBU 2026</h3>
+            <p>Norte e Nordeste no mapa ufológico brasileiro: apresentação com painel do apresentador em segunda tela, controle por clicker e versão que funciona sem internet depois de instalada.</p>
+            <ul class="tags" aria-label="Características da apresentação">
+              <li>Duas telas</li><li>Painel do apresentador</li><li>Funciona offline</li>
+            </ul>
+            <a class="text-link" href="https://kupimdigital.github.io/apresentacao_cbu/" target="_blank" rel="noopener">Abrir apresentação <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab" id="aluisio" aria-labelledby="lab-title" data-project-target>
       <div class="lab-intro reveal">
-        <p class="eyebrow">Próximo experimento</p>
-        <span class="status"><i></i> Em desenvolvimento</span>
-        <h2 id="lab-title">Aluísia,<br>um chatbot<br>quase humano.</h2>
-        <p>Uma demonstração de chatbot pode parecer viva sem deixar a conta de API aberta. A primeira camada usa uma conversa guiada e gratuita; a inteligência real entra apenas quando fizer sentido.</p>
+        <p class="eyebrow">Marca pessoal</p>
+        <h2 id="lab-title">Aluísio,<br>um site<br>pessoal.</h2>
+        <p>Site pessoal e profissional que abre com a assinatura sendo escrita à mão e organiza a história de uma pessoa em perfis e capítulos.</p>
         <div class="lab-budget">
-          <span>Estratégia de economia</span>
+          <span>O que o site tem</span>
           <ol>
-            <li><b>01</b> Perguntas demonstrativas pré-definidas</li>
-            <li><b>02</b> Respostas frequentes salvas em cache</li>
-            <li><b>03</b> Limite por visitante para consultas reais</li>
+            <li><b>01</b> Intro em que a assinatura é escrita e vira uma bola</li>
+            <li><b>02</b> Três perfis, cada um com a sua barra de capítulos</li>
+            <li><b>03</b> Avatar em vídeo com fundo transparente</li>
+            <li><b>04</b> Livro de visitas e aviso de cookies com escolha</li>
           </ol>
         </div>
+        <a class="text-link" href="https://kupimdigital.github.io/site-aluisio/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
       </div>
 
-      <div class="chat-demo reveal" aria-label="Demonstração do chatbot Aluísia">
-        <div class="chat-head">
-          <div class="chat-avatar">A</div>
-          <div><strong>Aluísia</strong><span><i></i> Demonstração sem consumo de créditos</span></div>
-          <button type="button" aria-label="Reiniciar conversa" data-reset-chat>↻</button>
+      <div class="proto-demo reveal">
+        <div class="browser-frame">
+          <div class="browser-top"><span></span><span></span><span></span><em>Aluísio Gondim</em></div>
+          <div class="proto-preview">
+            <img src="assets/aluisio-assinatura.svg" alt="Assinatura de Aluísio Gondim, que abre o site" loading="lazy">
+            <small>Abertura do site</small>
+          </div>
         </div>
-        <div class="chat-body" aria-live="polite" data-chat-body>
-          <div class="bubble bot">Olá! Sou a Aluísia. Nesta demonstração, posso mostrar como ajudo um aluno a encontrar o próximo passo.</div>
-          <div class="chat-time">Agora</div>
-        </div>
-        <div class="chat-options" data-chat-options>
-          <p>Escolha uma pergunta:</p>
-          <button type="button" data-question="processo">Como funciona o processo?</button>
-          <button type="button" data-question="documentos">Quais documentos preciso?</button>
-          <button type="button" data-question="humano">Posso falar com uma pessoa?</button>
-        </div>
-        <div class="chat-footer"><span>Protótipo interativo</span><span>Kupim Digital</span></div>
       </div>
     </section>
 
