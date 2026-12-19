@@ -15,7 +15,8 @@ function closeMenu() {
 
 const mobileMenuThemes = [
   { selector: '.hero', background: '#d6a641', foreground: '#171713' },
-  { selector: '.projects', background: '#365cff', foreground: '#fffef8' },
+  { selector: '#projetos', background: '#365cff', foreground: '#fffef8' },
+  { selector: '#instagram', background: '#e7e4d8', foreground: '#171713' },
   { selector: '.decks', background: '#171713', foreground: '#fffef8' },
   { selector: '.lab', background: '#171713', foreground: '#fffef8' },
   { selector: '.about', background: '#d6a641', foreground: '#171713' },
@@ -103,8 +104,8 @@ const PROJECT_TILES = [
   { id: 'projeto-favorite-bags', name: 'Favorite Bags', icon: 'assets/icons/bags.webp', group: 'sites' },
   { id: 'projeto-kettlebell', name: 'Kettlebell', icon: 'assets/icons/kettlebell.webp', group: 'sites' },
   { id: 'projeto-sala-estudo', name: 'Sala de Estudo', icon: 'assets/icons/sala.webp', group: 'sites' },
-  { id: 'projeto-mellum', name: 'Mellum', icon: 'assets/icons/mellum.webp', group: 'sites' },
-  { id: 'projeto-bourbon', name: 'Bourbon Nutrição', icon: 'assets/icons/bourbon.webp', group: 'sites' },
+  { id: 'projeto-mellum', name: 'Mellum', icon: 'assets/icons/mellum.webp', group: 'instagram' },
+  { id: 'projeto-bourbon', name: 'Bourbon Nutrição', icon: 'assets/icons/bourbon.webp', group: 'instagram' },
   { id: 'projeto-braufonet', name: 'BRAUFONET', icon: 'assets/icons/braufonet.webp', group: 'sites' },
   { id: 'projeto-avcb', name: 'AVCB PE + PB', icon: 'assets/icons/avcb.webp', group: 'sites' },
   { id: 'aluisio', name: 'Aluísio', icon: 'assets/icons/aluisio.webp', group: 'sites' },
@@ -113,6 +114,7 @@ const PROJECT_TILES = [
 ];
 const LAUNCHER_GROUPS = [
   { key: 'sites', title: 'Sites e experiências' },
+  { key: 'instagram', title: 'Portfólios para Instagram' },
   { key: 'decks', title: 'Apresentações' }
 ];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -335,11 +337,11 @@ const projectObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('.case[id], [data-project-target]').forEach(project => projectObserver.observe(project));
 
 /* ===== Alternar entre tela cheia e compacto ===== */
-const projectsSection = document.getElementById('projetos');
+const projectSections = document.querySelectorAll('.projects');
 const viewButtons = document.querySelectorAll('[data-view-button]');
 
 function setProjectView(view, remember) {
-  projectsSection.dataset.view = view;
+  projectSections.forEach(section => { section.dataset.view = view; });
   viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.viewButton === view)));
   if (!remember) return;
   try { window.localStorage.setItem('kupim-projects-view', view); } catch (error) { /* sem armazenamento: segue sem lembrar */ }
