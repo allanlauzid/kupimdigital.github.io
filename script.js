@@ -115,9 +115,8 @@ const LAUNCHER_GROUPS = [
   { key: 'sites', title: 'Sites e experiências' },
   { key: 'decks', title: 'Apresentações' }
 ];
-const FLOATING_IDS = ['projeto-aria', 'projeto-mellum', 'projeto-bourbon', 'apresentacao-piaui', 'projeto-favorite-bags'];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let activeLauncher = null;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 function updateProjectCurrent(projectId) {
   document.querySelectorAll('[data-project-link]').forEach(link => {
@@ -126,103 +125,205 @@ function updateProjectCurrent(projectId) {
   });
 }
 
-function setLauncherOpen(root, open) {
-  const trigger = root.querySelector('.launcher-trigger');
-  const panel = root.querySelector('.launcher-panel');
-  window.clearTimeout(root.closeTimer);
-  root.classList.toggle('is-open', open);
-  trigger.setAttribute('aria-expanded', String(open));
-
-  if (open) {
-    if (activeLauncher && activeLauncher !== root) setLauncherOpen(activeLauncher, false);
-    activeLauncher = root;
-    panel.hidden = false;
-    window.requestAnimationFrame(() => panel.classList.add('is-open'));
-    const first = panel.querySelector('[aria-current="true"]') || panel.querySelector('.launcher-app');
-    if (first) first.focus({ preventScroll: true });
-  } else {
-    panel.classList.remove('is-open');
-    root.closeTimer = window.setTimeout(() => { panel.hidden = true; }, 200);
-    if (activeLauncher === root) activeLauncher = null;
-  }
+function goToProject(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  window.history.pushState(null, '', `#${id}`);
+  target.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  updateProjectCurrent(id);
 }
 
-function createLauncher(mode) {
-  const root = document.createElement('div');
-  root.className = `project-launcher is-${mode}`;
-  const panelId = `launcher-panel-${mode}`;
-  const floating = FLOATING_IDS
-    .map(id => PROJECT_TILES.find(tile => tile.id === id))
-    .map((tile, index) => `<img class="launcher-float-tile" src="${tile.icon}" alt="" width="58" height="58" style="--i:${index}">`)
-    .join('');
-  const groups = LAUNCHER_GROUPS.map(group => {
-    const apps = PROJECT_TILES.filter(tile => tile.group === group.key).map(tile =>
-      `<a class="launcher-app" href="#${tile.id}" data-project-link="${tile.id}"><img src="${tile.icon}" alt="" width="78" height="78" loading="lazy"><span>${tile.name}</span></a>`
-    ).join('');
-    return `<section class="launcher-group" aria-label="${group.title}"><h4>${group.title}</h4><div class="launcher-grid">${apps}</div></section>`;
-  }).join('');
+/* ===== Botão flutuante de projetos ===== */
+(function () {
+  const projects = document.getElementById('projetos');
+  if (!projects) return;
 
-  root.innerHTML = `
-    <button class="launcher-trigger" type="button" aria-expanded="false" aria-controls="${panelId}" aria-haspopup="dialog"${mode === 'dock' ? ' aria-label="Abrir o menu de projetos"' : ''}>
-      <span class="launcher-folder" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="launcher-label"><b>Todos os projetos</b><small>${PROJECT_TILES.length} trabalhos · ver todos</small></span>
-      <span class="launcher-chevron" aria-hidden="true">+</span>
-    </button>
-    <div class="launcher-float" aria-hidden="true">${floating}</div>
-    <div class="launcher-panel" id="${panelId}" role="dialog" aria-label="Todos os projetos" hidden>
-      <div class="launcher-panel-head"><strong>Todos os projetos</strong><button class="launcher-close" type="button" aria-label="Fechar o menu de projetos">×</button></div>
-      ${groups}
+  const fabIcon = `
+    <svg class="fab-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <g class="fab-icon-orbit">
+        <ellipse cx="24" cy="24" rx="19" ry="8.5" transform="rotate(-28 24 24)" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <circle cx="40.4" cy="15.3" r="2.6" fill="#365cff"/>
+      </g>
+      <path d="M24 15v18M15 24h18" stroke="#d6a641" stroke-width="3.4" stroke-linecap="round"/>
+    </svg>`;
+
+  const fab = document.createElement('div');
+  fab.className = 'fab';
+  fab.innerHTML = `
+    <div class="fab-float">
+      <div class="fab-orbit" aria-hidden="true"></div>
+      <button class="fab-button" type="button" aria-label="Ver todos os projetos" aria-haspopup="dialog" aria-expanded="false" aria-controls="projects-drawer">${fabIcon}</button>
     </div>`;
 
-  const trigger = root.querySelector('.launcher-trigger');
-  const panel = root.querySelector('.launcher-panel');
+  const groups = LAUNCHER_GROUPS.map(group => {
+    const apps = PROJECT_TILES.filter(tile => tile.group === group.key).map(tile =>
+      `<a class="drawer-app" href="#${tile.id}" data-project-link="${tile.id}"><img src="${tile.icon}" alt="" width="78" height="78" loading="lazy"><span>${tile.name}</span></a>`
+    ).join('');
+    return `<section class="drawer-group" aria-label="${group.title}"><h4>${group.title}</h4><div class="drawer-grid">${apps}</div></section>`;
+  }).join('');
 
-  trigger.addEventListener('click', () => setLauncherOpen(root, !root.classList.contains('is-open')));
-  root.querySelector('.launcher-close').addEventListener('click', () => {
-    setLauncherOpen(root, false);
-    trigger.focus();
+  const scrim = document.createElement('div');
+  scrim.className = 'drawer-scrim';
+  scrim.hidden = true;
+
+  const drawer = document.createElement('aside');
+  drawer.className = 'drawer';
+  drawer.id = 'projects-drawer';
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
+  drawer.setAttribute('aria-label', 'Todos os projetos');
+  drawer.hidden = true;
+  drawer.innerHTML = `
+    <div class="drawer-head"><strong>Todos os projetos</strong><button class="drawer-close" type="button" aria-label="Fechar o menu de projetos">×</button></div>
+    ${groups}`;
+
+  document.body.append(fab, scrim, drawer);
+
+  const floatBox = fab.querySelector('.fab-float');
+  const orbit = fab.querySelector('.fab-orbit');
+  const button = fab.querySelector('.fab-button');
+  const closeButton = drawer.querySelector('.drawer-close');
+  let drawerOpen = false;
+  let drawerTimer;
+  let ringOpen = false;
+  let ringTimer;
+
+  /* Aparece a partir de "Cada projeto pede..." e some ao voltar para o hero. */
+  let ticking = false;
+  function updateVisibility() {
+    ticking = false;
+    const show = projects.getBoundingClientRect().top < window.innerHeight * 0.55;
+    if (show === fab.classList.contains('is-visible')) return;
+    fab.classList.toggle('is-visible', show);
+    if (!show) setRing(false);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(updateVisibility); }
+  }, { passive: true });
+  window.addEventListener('resize', updateVisibility, { passive: true });
+  updateVisibility();
+
+  /* Ícones que saem de trás do botão, em quantidades e ordem aleatórias. */
+  function shuffled(list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function random(min, max) { return min + Math.random() * (max - min); }
+
+  function burst() {
+    const count = 1 + Math.floor(Math.random() * 5);
+    const small = window.innerWidth <= 720;
+    shuffled(PROJECT_TILES).slice(0, count).forEach((tile, index) => {
+      const img = document.createElement('img');
+      img.className = 'fab-burst';
+      img.src = tile.icon;
+      img.alt = '';
+      orbit.append(img);
+      const angle = random(165, 280) * Math.PI / 180;
+      const radius = small ? random(54, 82) : random(66, 104);
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      const base = 'translate(-50%, -50%)';
+      const out = `${base} translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(.62) rotate(${random(-10, 10).toFixed(0)}deg)`;
+      const animation = img.animate([
+        { transform: `${base} scale(.25)`, opacity: 0 },
+        { transform: out, opacity: 1, offset: .38 },
+        { transform: out, opacity: 1, offset: .62 },
+        { transform: `${base} scale(.25)`, opacity: 0 }
+      ], { duration: random(1300, 1800), delay: index * 70, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' });
+      animation.onfinish = () => img.remove();
+    });
+  }
+
+  function scheduleBurst() {
+    window.setTimeout(() => {
+      const idle = fab.classList.contains('is-visible') && !ringOpen && !drawerOpen && !document.hidden;
+      if (idle && !prefersReducedMotion.matches) burst();
+      scheduleBurst();
+    }, random(1800, 3600));
+  }
+  scheduleBurst();
+
+  /* No hover, os ícones formam um arco em volta do botão e ficam parados. */
+  const rings = [
+    { radius: 96, from: 160, to: 290, count: 5 },
+    { radius: 162, from: 172, to: 270, count: 6 }
+  ];
+  let ringIndex = 0;
+  rings.forEach(ring => {
+    for (let i = 0; i < ring.count && ringIndex < PROJECT_TILES.length; i += 1, ringIndex += 1) {
+      const tile = PROJECT_TILES[ringIndex];
+      const angle = (ring.from + (ring.to - ring.from) * (ring.count === 1 ? .5 : i / (ring.count - 1))) * Math.PI / 180;
+      const link = document.createElement('a');
+      link.className = 'fab-ring-item';
+      link.href = `#${tile.id}`;
+      link.tabIndex = -1;
+      link.title = tile.name;
+      link.style.setProperty('--x', `${(Math.cos(angle) * ring.radius).toFixed(1)}px`);
+      link.style.setProperty('--y', `${(Math.sin(angle) * ring.radius).toFixed(1)}px`);
+      link.style.setProperty('--d', `${ringIndex * 28}ms`);
+      link.innerHTML = `<img src="${tile.icon}" alt="">`;
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        setRing(false);
+        goToProject(tile.id);
+      });
+      orbit.append(link);
+    }
   });
-  panel.addEventListener('click', event => {
+
+  function setRing(open) {
+    window.clearTimeout(ringTimer);
+    ringOpen = open;
+    fab.classList.toggle('is-ring', open);
+  }
+  floatBox.addEventListener('pointerenter', () => { if (finePointer.matches && !drawerOpen) setRing(true); });
+  floatBox.addEventListener('pointerleave', () => {
+    window.clearTimeout(ringTimer);
+    ringTimer = window.setTimeout(() => setRing(false), 260);
+  });
+
+  /* Clique: painel preto entra da direita. */
+  function setDrawer(open) {
+    window.clearTimeout(drawerTimer);
+    drawerOpen = open;
+    button.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('drawer-open', open);
+    if (open) {
+      setRing(false);
+      scrim.hidden = false;
+      drawer.hidden = false;
+      window.requestAnimationFrame(() => {
+        scrim.classList.add('is-open');
+        drawer.classList.add('is-open');
+      });
+      const first = drawer.querySelector('[aria-current="true"]') || drawer.querySelector('.drawer-app');
+      if (first) first.focus({ preventScroll: true });
+    } else {
+      scrim.classList.remove('is-open');
+      drawer.classList.remove('is-open');
+      drawerTimer = window.setTimeout(() => { scrim.hidden = true; drawer.hidden = true; }, 520);
+    }
+  }
+
+  button.addEventListener('click', () => setDrawer(!drawerOpen));
+  closeButton.addEventListener('click', () => { setDrawer(false); button.focus({ preventScroll: true }); });
+  scrim.addEventListener('click', () => setDrawer(false));
+  drawer.addEventListener('click', event => {
     const link = event.target.closest('[data-project-link]');
     if (!link) return;
     event.preventDefault();
-    const id = link.dataset.projectLink;
-    const target = document.getElementById(id);
-    setLauncherOpen(root, false);
-    if (!target) return;
-    window.history.pushState(null, '', `#${id}`);
-    target.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-    updateProjectCurrent(id);
-  });
-  return root;
-}
-
-const launcherSlot = document.querySelector('[data-launcher-slot]');
-if (launcherSlot) {
-  const inlineLauncher = createLauncher('inline');
-  const dockLauncher = createLauncher('dock');
-  dockLauncher.classList.add('launcher-dock');
-  launcherSlot.replaceChildren(inlineLauncher);
-  document.body.append(dockLauncher);
-
-  /* O menu do canto aparece quando o menu da seção sai da tela por cima. */
-  new IntersectionObserver(([entry]) => {
-    const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
-    dockLauncher.classList.toggle('is-visible', scrolledPast);
-    if (scrolledPast && activeLauncher === inlineLauncher) setLauncherOpen(inlineLauncher, false);
-    if (!scrolledPast && activeLauncher === dockLauncher) setLauncherOpen(dockLauncher, false);
-  }).observe(inlineLauncher.querySelector('.launcher-trigger'));
-
-  document.addEventListener('pointerdown', event => {
-    if (activeLauncher && !activeLauncher.contains(event.target)) setLauncherOpen(activeLauncher, false);
+    setDrawer(false);
+    goToProject(link.dataset.projectLink);
   });
   window.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !activeLauncher) return;
-    const root = activeLauncher;
-    setLauncherOpen(root, false);
-    root.querySelector('.launcher-trigger').focus();
+    if (event.key === 'Escape' && drawerOpen) { setDrawer(false); button.focus({ preventScroll: true }); }
   });
-}
+})();
 
 const projectObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -276,17 +377,19 @@ window.setInterval(() => {
   }, 160);
 }, 3200);
 
-const contactOpen = document.querySelector('[data-contact-open]');
+const contactOpeners = document.querySelectorAll('[data-contact-open]');
 const contactModal = document.querySelector('[data-contact-modal]');
 const contactPanel = document.querySelector('[data-contact-panel]');
 const contactClose = document.querySelector('[data-contact-close]');
 let contactCloseTimer;
+let contactReturnFocus = null;
 
 function getContactFocusableElements() {
   return Array.from(contactModal.querySelectorAll('a[href], button:not([disabled])'));
 }
 
-function openContactModal() {
+function openContactModal(trigger) {
+  contactReturnFocus = trigger || null;
   window.clearTimeout(contactCloseTimer);
   contactModal.hidden = false;
   document.body.classList.add('modal-open');
@@ -300,14 +403,24 @@ function openContactModal() {
 function closeContactModal() {
   contactModal.classList.remove('is-open');
   document.body.classList.remove('modal-open');
-  contactOpen.focus();
+  if (contactReturnFocus && contactReturnFocus.offsetParent !== null) contactReturnFocus.focus({ preventScroll: true });
 
   contactCloseTimer = window.setTimeout(() => {
     contactModal.hidden = true;
   }, 180);
 }
 
-contactOpen.addEventListener('click', openContactModal);
+/* Vamos conversar (menu): abre o modal e desloca a página até "Tem uma ideia?".
+   Fale comigo: só abre o modal. */
+contactOpeners.forEach(opener => opener.addEventListener('click', event => {
+  event.preventDefault();
+  if (opener.hasAttribute('data-contact-scroll')) {
+    closeMenu();
+    const contactSection = document.getElementById('contato');
+    if (contactSection) contactSection.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  openContactModal(opener);
+}));
 contactClose.addEventListener('click', closeContactModal);
 contactModal.addEventListener('click', event => {
   if (event.target === contactModal) closeContactModal();

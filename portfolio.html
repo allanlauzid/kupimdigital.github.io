@@ -40,7 +40,7 @@
       <a href="#apresentacoes">Apresentações</a>
       <a href="#aluisio">Aluísio</a>
       <a href="#sobre">Sobre</a>
-      <a class="nav-cta" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#contato" data-contact-open data-contact-scroll aria-haspopup="dialog" aria-controls="contact-modal">Vamos conversar <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
     </nav>
   </header>
 
@@ -80,10 +80,12 @@
         <h2 id="projects-title">Cada projeto pede<br>uma resposta diferente.</h2>
         <div class="projects-intro-side">
           <p>Estratégia, visual e tecnologia se adaptam ao contexto — nunca o contrário.</p>
-          <div class="view-toggle" role="group" aria-label="Como ver os projetos">
-            <span>Ver os projetos</span>
-            <button type="button" data-view-button="full" aria-pressed="true"><i aria-hidden="true"></i>Tela cheia</button>
-            <button type="button" data-view-button="compact" aria-pressed="false"><i aria-hidden="true"></i>Compacto</button>
+          <div class="view-toggle" role="group" aria-labelledby="view-toggle-label">
+            <span id="view-toggle-label">Visualizar como:</span>
+            <div class="view-toggle-seg">
+              <button type="button" data-view-button="full" aria-pressed="true">Original</button>
+              <button type="button" data-view-button="compact" aria-pressed="false">2 Colunas</button>
+            </div>
           </div>
           <div class="launcher-slot" data-launcher-slot>
             <noscript>
@@ -120,7 +122,7 @@
           <ul class="tags" aria-label="Características do projeto">
             <li>Estratégia de conteúdo</li><li>Design responsivo</li><li>Acessibilidade</li><li>Interações autorais</li>
           </ul>
-          <a class="text-link" href="https://institutoaria.ong.br/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://institutoaria.ong.br/" target="_blank" rel="noopener">Visitar o site <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </div>
       </article>
 
@@ -132,7 +134,7 @@
           <ul class="tags" aria-label="Características do projeto">
             <li>Catálogo digital</li><li>Experiência Match</li><li>Painel de gestão</li><li>Contato pelo WhatsApp</li>
           </ul>
-          <a class="text-link" href="https://myfavoritebags.vercel.app/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://myfavoritebags.vercel.app/" target="_blank" rel="noopener">Visitar o site <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </div>
         <div class="case-visual">
           <div class="browser-frame browser-tall">
@@ -158,7 +160,7 @@
           <ul class="tags" aria-label="Características do projeto">
             <li>Site de evento</li><li>Abertura em vídeo</li><li>Inscrição pelo WhatsApp</li><li>Design responsivo</li>
           </ul>
-          <a class="text-link" href="https://7cbks.vercel.app/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://7cbks.vercel.app/" target="_blank" rel="noopener">Visitar o site <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </div>
       </article>
 
@@ -170,12 +172,12 @@
           <ul class="tags" aria-label="Características do projeto">
             <li>Site educacional</li><li>Perguntas frequentes</li><li>Contato pelo WhatsApp</li><li>Calendário editorial</li>
           </ul>
-          <a class="text-link" href="https://allanlauzid.github.io/site-saladeestudo/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://allanlauzid.github.io/site-saladeestudo/" target="_blank" rel="noopener">Visitar o site <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
           <div class="case-tool">
             <span class="case-tool-label">Ferramenta inserida no projeto</span>
             <strong>Calendário Editorial</strong>
             <p>Espaço de trabalho da Sala de Estudo para planejar campanhas e posts em lista, Kanban e calendário, com filtros, revisões, histórico, anexos e fluxo de aprovação.</p>
-            <a class="text-link" href="https://allanlauzid.github.io/site-calendario-saladeestudo/" target="_blank" rel="noopener">Abrir a ferramenta <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://allanlauzid.github.io/site-calendario-saladeestudo/" target="_blank" rel="noopener">Abrir a ferramenta <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
           </div>
         </div>
         <div class="case-visual">
@@ -231,7 +233,7 @@
           <ul class="tags" aria-label="Características do projeto">
             <li>Identidade visual</li><li>Portfólio imersivo</li><li>Engenharia de incêndio</li><li>Design responsivo</li>
           </ul>
-          <a class="text-link" href="https://kupimdigital.github.io/portfolio_mellum_engenharia/" target="_blank" rel="noopener">Visitar o portfólio <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://kupimdigital.github.io/portfolio_mellum_engenharia/" target="_blank" rel="noopener">Visitar o portfólio <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </div>
       </article>
 
@@ -243,7 +245,7 @@
           <ul class="tags" aria-label="Características do projeto">
             <li>Identidade visual</li><li>Portfólio imersivo</li><li>Cronograma de conteúdo</li><li>Área de edição</li>
           </ul>
-          <a class="text-link" href="https://kupimdigital.github.io/bourbon_nutricao/" target="_blank" rel="noopener">Visitar o portal <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://kupimdigital.github.io/bourbon_nutricao/" target="_blank" rel="noopener">Visitar o portal <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </div>
         <div class="case-visual">
           <div class="browser-frame browser-wide">
@@ -270,7 +272,7 @@
           <ul class="tags" aria-label="Características do projeto">
             <li>Navegação por setores</li><li>Eventos e calendário</li><li>Loja</li><li>Cadastro de membros</li>
           </ul>
-          <a class="text-link" href="https://kupimdigital.github.io/braufonet/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://kupimdigital.github.io/braufonet/" target="_blank" rel="noopener">Visitar o site <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </div>
       </article>
 
@@ -292,8 +294,8 @@
             <li>Presença no Google</li><li>Um site por estado</li><li>Chatbot</li><li>WhatsApp</li>
           </ul>
           <div class="case-links">
-            <a class="text-link" href="https://avcbpernambuco.com.br/" target="_blank" rel="noopener">AVCB Pernambuco <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://avcbparaiba.com.br/" target="_blank" rel="noopener">AVCB Paraíba <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://avcbpernambuco.com.br/" target="_blank" rel="noopener">AVCB Pernambuco <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+            <a class="text-link" href="https://avcbparaiba.com.br/" target="_blank" rel="noopener">AVCB Paraíba <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
           </div>
         </div>
         <div class="case-visual">
@@ -331,7 +333,7 @@
             <ul class="tags" aria-label="Características da apresentação">
               <li>Tela cheia</li><li>Instalável</li><li>Para palco</li>
             </ul>
-            <a class="text-link" href="https://kupimdigital.github.io/apresentacao_piaui/" target="_blank" rel="noopener">Abrir apresentação <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://kupimdigital.github.io/apresentacao_piaui/" target="_blank" rel="noopener">Abrir apresentação <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
           </div>
         </article>
         <article class="deck reveal" id="apresentacao-cbu" data-project-target>
@@ -343,7 +345,7 @@
             <ul class="tags" aria-label="Características da apresentação">
               <li>Duas telas</li><li>Painel do apresentador</li><li>Funciona offline</li>
             </ul>
-            <a class="text-link" href="https://kupimdigital.github.io/apresentacao_cbu/" target="_blank" rel="noopener">Abrir apresentação <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://kupimdigital.github.io/apresentacao_cbu/" target="_blank" rel="noopener">Abrir apresentação <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
           </div>
         </article>
       </div>
@@ -363,7 +365,7 @@
             <li><b>04</b> Livro de visitas e aviso de cookies com escolha</li>
           </ol>
         </div>
-        <a class="text-link" href="https://aluisiogondim.com.br/" target="_blank" rel="noopener">Visitar o site <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://aluisiogondim.com.br/" target="_blank" rel="noopener">Visitar o site <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
       </div>
 
       <div class="proto-demo reveal">
@@ -395,7 +397,7 @@
       <p class="eyebrow reveal">Tem uma ideia?</p>
       <h2 id="contact-title" class="reveal">Vamos dar<br><em>forma</em> a ela.</h2>
       <button class="contact-link reveal" type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-modal">
-        Fale comigo <span aria-hidden="true">↗</span>
+        Fale comigo <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
       </button>
       <div class="contact-orbit" aria-hidden="true"><span>IDEIA — DESIGN — CÓDIGO — </span></div>
     </section>
@@ -417,13 +419,16 @@
       <p id="contact-modal-description">Escolha por onde prefere falar comigo.</p>
       <div class="contact-modal-options">
         <a href="mailto:kupimdigital@gmail.com">
-          <span>E-mail</span><strong>kupimdigital@gmail.com</strong><i aria-hidden="true">↗</i>
+          <span>E-mail <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><strong>kupimdigital@gmail.com</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
         </a>
         <a href="https://wa.me/5581999780808" target="_blank" rel="noopener">
-          <span>WhatsApp</span><strong>+55 81 9 9978 0808</strong><i aria-hidden="true">↗</i>
+          <span>WhatsApp <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 20.4 5 16.2A8.6 8.6 0 1 1 7.9 19z"/><path d="M9.2 7.9c-.6 0-1.1.6-1.1 1.4 0 3 3.6 6.6 6.6 6.6.8 0 1.4-.5 1.4-1.1v-1l-2-.9-.9.9a5 5 0 0 1-3-3l.9-.9-.9-2z"/></svg></span><strong>+55 81 9 9978 0808</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/allanlauzid/" target="_blank" rel="noopener">
-          <span>LinkedIn</span><strong>linkedin.com/in/allanlauzid</strong><i aria-hidden="true">↗</i>
+          <span>LinkedIn <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg></span><strong>linkedin.com/in/allanlauzid</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+        </a>
+        <a href="https://instagram.com/kupimdigital" target="_blank" rel="noopener">
+          <span>Instagram <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.1"/></svg></span><strong>@kupimdigital</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
         </a>
       </div>
     </div>

@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111111" />
-  <title>Kupim — Em breve</title>
+  <title>Kupim — Bem-vindo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -41,26 +44,247 @@
         var(--background);
     }
 
+    /* O texto fica logo acima do "+ Kupim" (fonte do logo: min(15vw, 16vh, 150px), centrado em 50%). */
     .intro-ui {
       position: fixed;
       z-index: 3;
-      top: calc(50% - clamp(118px, 14vw, 178px));
+      top: calc(50% - min(7.5vw, 8vh, 75px) - clamp(22px, 4vh, 40px));
       left: 50%;
-      transform: translateX(-50%);
-      width: min(92vw, 560px);
+      transform: translate(-50%, -100%);
+      width: min(92vw, 620px);
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .status {
-      color: var(--muted);
-      font-size: clamp(0.78rem, 1.4vw, 1.05rem);
-      font-weight: 500;
+      color: var(--text);
+      font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+      font-weight: 700;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       white-space: nowrap;
+    }
+
+    .status-sub {
+      max-width: 34ch;
+      color: var(--muted);
+      font-size: clamp(0.78rem, 1.25vw, 0.95rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    /* ===== Topo: "Me viu por aí?" + Vamos conversar ===== */
+    .intro-topbar {
+      position: fixed;
+      z-index: 10;
+      top: max(22px, env(safe-area-inset-top));
+      left: max(24px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .intro-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold);
+      font: 700 clamp(1.35rem, 2vw, 1.6rem)/1 "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+      letter-spacing: 0.01em;
+      transform: rotate(-4deg);
       -webkit-user-select: none;
       user-select: none;
+    }
+
+    .intro-hint svg {
+      width: 30px;
+      height: 22px;
+      flex: none;
+      color: var(--gold);
+      transform: translateY(4px);
+    }
+
+    .talk-button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px 0 20px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      font: 500 0.95rem/1 Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .talk-button svg {
+      width: 1em;
+      height: 1em;
+      flex: none;
+      transition: transform 200ms ease;
+    }
+
+    .talk-button:hover {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--background);
+    }
+
+    .talk-button:hover svg { transform: translate(2px, -2px); }
+    .talk-button:active { transform: scale(0.96); }
+    .talk-button:focus-visible,
+    .intro-action:focus-visible,
+    .contact-modal-close:focus-visible,
+    .contact-modal-options a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* No celular: escada na diagonal, acumulada à direita. */
+    @media (max-width: 620px) {
+      .intro-topbar {
+        top: max(16px, env(safe-area-inset-top));
+        left: auto;
+        right: max(16px, env(safe-area-inset-right));
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+      }
+
+      .intro-hint {
+        margin-right: 92px;
+        font-size: 1.45rem;
+        transform: rotate(-7deg);
+      }
+
+      .intro-hint { position: relative; }
+
+      .intro-hint svg {
+        position: absolute;
+        right: -30px;
+        top: 16px;
+        transform: rotate(38deg);
+      }
+
+      .talk-button {
+        min-height: 46px;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* ===== Modal de contato (mesmo do portfólio) ===== */
+    .contact-modal {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: rgba(17, 17, 17, 0.74);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease-out, visibility 180ms linear;
+    }
+
+    .contact-modal[hidden],
+    .intro-action[hidden] { display: none; }
+    .contact-modal.is-open { opacity: 1; visibility: visible; }
+
+    .contact-modal-panel {
+      position: relative;
+      width: min(100%, 640px);
+      padding: clamp(30px, 5vw, 56px);
+      background: #171713;
+      color: var(--text);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 14px 14px 0 var(--gold);
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+      transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1), transform 240ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .contact-modal.is-open .contact-modal-panel { opacity: 1; transform: none; }
+
+    .contact-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .contact-modal-close:hover { background: var(--gold); color: #171713; }
+
+    .contact-modal-eyebrow {
+      color: #aaa99f;
+      font: 0.72rem/1 "Courier New", monospace;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .contact-modal-eyebrow::before { content: "✦"; color: var(--gold); margin-right: 9px; }
+
+    .contact-modal-panel h2 {
+      margin: 28px 56px 10px 0;
+      font: 900 clamp(2.1rem, 6vw, 3.8rem)/0.95 Impact, "Arial Black", Arial, sans-serif;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .contact-modal-panel > p:not(.contact-modal-eyebrow) {
+      margin: 0 0 28px;
+      color: #b8b6ad;
+      line-height: 1.5;
+    }
+
+    .contact-modal-options { display: grid; gap: 10px; }
+
+    .contact-modal-options a {
+      min-height: 68px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: minmax(90px, 0.55fr) minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 14px;
+      color: var(--text);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+      transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .contact-modal-options a:hover { background: var(--gold); color: #171713; }
+    .contact-modal-options span { font: 0.7rem "Courier New", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+    .contact-modal-options strong { min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 500; }
+    .contact-modal-options .ico-arrow { justify-self: end; width: 18px; height: 18px; }
+    .contact-modal-options span { display: inline-flex; align-items: center; gap: 8px; }
+    .contact-modal-options .ci { width: 18px; height: 18px; flex: none; }
+
+    @media (max-width: 620px) {
+      .contact-modal { padding: 14px; }
+      .contact-modal-panel { padding: 26px 16px 18px; box-shadow: 6px 6px 0 var(--gold); }
+      .contact-modal-options a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 10px; padding: 10px 14px; min-height: 58px; }
+      .contact-modal-options strong { grid-column: 1; font-size: 0.85rem; }
+      .contact-modal-options .ico-arrow { grid-column: 2; grid-row: 1 / span 2; }
     }
 
     .intro-actions {
@@ -76,15 +300,15 @@
     }
 
     .intro-action {
-      min-height: 44px;
+      min-height: 50px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 18px;
+      padding: 0 22px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 999px;
       color: var(--text);
-      font: 700 0.68rem/1 Arial, Helvetica, sans-serif;
+      font: 700 0.86rem/1 Arial, Helvetica, sans-serif;
       letter-spacing: 0.10em;
       text-align: center;
       text-decoration: none;
@@ -104,7 +328,7 @@
     }
 
     .countdown-action {
-      min-width: 190px;
+      min-width: 230px;
       border-color: var(--gold);
       background: var(--gold);
       color: var(--background);
@@ -115,7 +339,7 @@
     }
 
     .wait-action {
-      min-width: 112px;
+      min-width: 136px;
       background: rgba(17, 17, 17, 0.52);
     }
 
@@ -127,25 +351,30 @@
     }
 
     @media (max-width: 520px) {
-      .intro-ui {
-        top: calc(50% - 118px);
-      }
-
       .intro-actions {
-        width: calc(100% - 32px);
+        width: calc(100% - 28px);
         bottom: max(20px, env(safe-area-inset-bottom));
         gap: 8px;
       }
 
       .intro-action {
+        flex: 1 1 auto;
+        min-height: 50px;
         padding-inline: 12px;
-        font-size: 0.62rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
       }
 
       .countdown-action {
-        min-width: 174px;
+        min-width: 0;
+        flex-basis: 58%;
       }
 
+      .wait-action {
+        min-width: 0;
+      }
+
+      .status { letter-spacing: 0.22em; }
     }
 
     #logoCanvas {
@@ -345,8 +574,13 @@
 </head>
 
 <body>
+  <div class="intro-topbar">
+    <span class="intro-hint">Me viu por aí? <svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 15c6 4 15 3 22-6"/><path d="M18.5 8.2 24.5 8.5 23.4 14.4"/></svg></span>
+    <button class="talk-button" type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-modal">Vamos conversar <svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></button>
+  </div>
   <div class="intro-ui">
-    <p class="status">Em breve</p>
+    <p class="status">Bem-vindo,</p>
+    <p class="status-sub">iremos te redirecionar para o nosso Portfólio</p>
   </div>
   <div class="intro-actions" data-intro-actions>
     <a class="intro-action countdown-action" href="portfolio.html" data-countdown-link aria-label="Abrir o portfólio agora; redirecionamento automático em 10 segundos">
@@ -1895,6 +2129,29 @@
     })();
   </script>
 
+  <div class="contact-modal" id="contact-modal" data-contact-modal role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="contact-modal-panel" data-contact-panel>
+      <button class="contact-modal-close" type="button" data-contact-close aria-label="Fechar opções de contato">×</button>
+      <p class="contact-modal-eyebrow">Contato direto</p>
+      <h2 id="contact-modal-title">Vamos conversar?</h2>
+      <p>Escolha por onde prefere falar comigo.</p>
+      <div class="contact-modal-options">
+        <a href="mailto:kupimdigital@gmail.com">
+          <span>E-mail <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><strong>kupimdigital@gmail.com</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+        </a>
+        <a href="https://wa.me/5581999780808" target="_blank" rel="noopener">
+          <span>WhatsApp <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 20.4 5 16.2A8.6 8.6 0 1 1 7.9 19z"/><path d="M9.2 7.9c-.6 0-1.1.6-1.1 1.4 0 3 3.6 6.6 6.6 6.6.8 0 1.4-.5 1.4-1.1v-1l-2-.9-.9.9a5 5 0 0 1-3-3l.9-.9-.9-2z"/></svg></span><strong>+55 81 9 9978 0808</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/allanlauzid/" target="_blank" rel="noopener">
+          <span>LinkedIn <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg></span><strong>linkedin.com/in/allanlauzid</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+        </a>
+        <a href="https://instagram.com/kupimdigital" target="_blank" rel="noopener">
+          <span>Instagram <svg class="ci" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.1"/></svg></span><strong>@kupimdigital</strong><svg class="ico-arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       "use strict";
@@ -1946,6 +2203,55 @@
         if (waitForAnimation) {
           redirectToPortfolio();
         }
+      });
+
+      /* Vamos conversar: abre o modal e para a contagem regressiva. */
+      const contactOpen = document.querySelector("[data-contact-open]");
+      const contactModal = document.querySelector("[data-contact-modal]");
+      const contactPanel = document.querySelector("[data-contact-panel]");
+      const contactClose = document.querySelector("[data-contact-close]");
+      let contactCloseTimer;
+
+      function stopCountdown() {
+        window.clearInterval(countdownInterval);
+        window.clearTimeout(automaticRedirect);
+        waitForAnimation = false;
+        countdownLabel.textContent = "Abrir portfólio agora";
+        countdownLink.setAttribute("aria-label", "Abrir o portfólio agora");
+        waitButton.hidden = true;
+      }
+
+      function openContactModal() {
+        stopCountdown();
+        window.clearTimeout(contactCloseTimer);
+        contactModal.hidden = false;
+        window.requestAnimationFrame(() => {
+          contactModal.classList.add("is-open");
+          contactClose.focus({ preventScroll: true });
+        });
+      }
+
+      function closeContactModal() {
+        contactModal.classList.remove("is-open");
+        contactOpen.focus({ preventScroll: true });
+        contactCloseTimer = window.setTimeout(() => { contactModal.hidden = true; }, 200);
+      }
+
+      contactOpen.addEventListener("click", openContactModal);
+      contactClose.addEventListener("click", closeContactModal);
+      contactModal.addEventListener("click", event => {
+        if (event.target === contactModal) closeContactModal();
+      });
+      window.addEventListener("keydown", event => {
+        if (event.key === "Escape" && contactModal.classList.contains("is-open")) closeContactModal();
+      });
+      contactPanel.addEventListener("keydown", event => {
+        if (event.key !== "Tab") return;
+        const focusable = Array.from(contactModal.querySelectorAll("a[href], button:not([disabled])"));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       });
 
       updateCountdown();
