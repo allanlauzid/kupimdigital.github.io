@@ -542,3 +542,10 @@ document.querySelector('[data-year]').textContent = new Date().getFullYear();
     if (event.key === 'Escape' && openDesc) setOpen(openDesc, false, true);
   });
 })();
+
+/* Cortina dourada: tira a marca depois que a entrada termina. */
+if (document.documentElement.classList.contains('from-intro') || document.documentElement.classList.contains('from-intro-reduced')) {
+  window.setTimeout(() => {
+    document.documentElement.classList.remove('from-intro', 'from-intro-reduced');
+  }, 2300);
+}
