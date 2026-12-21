@@ -135,13 +135,14 @@
     /* "Me viu por aí?" em vetor (Caveat Bold convertida em desenho), sem depender de fonte. */
     .intro-hint {
       position: absolute;
-      top: 50%;
-      right: calc(100% + 12px);
+      top: 100%;
+      right: calc(100% - 10px);
       display: flex;
       align-items: center;
       gap: 6px;
       color: var(--gold);
-      transform: translateY(calc(-50% + 4px)) rotate(-4deg); /* desce 4px: a ponta da seta mira o meio do botão */
+      /* Ponta da seta no canto inferior esquerdo do botão, +4px para baixo e para a direita. */
+      transform: translateY(calc(-50% + 8px)) rotate(-4deg);
       pointer-events: none;
     }
 
