@@ -561,3 +561,7 @@ html.from-intro .menu-toggle { animation: f-pulse 1s ease-out 1.25s; }
 @media (max-width: 720px) {
   html.from-intro .nav a:not(.nav-cta) { animation: none; }
 }
+
+/* Legenda dos cartões do Google no case de AVCB */
+.serp-caption { margin: 0 0 2px; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 720px) { .projects[data-view="compact"] .serp-caption { display: none; } }

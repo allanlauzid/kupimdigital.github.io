@@ -107,7 +107,7 @@ const PROJECT_TILES = [
   { id: 'projeto-mellum', name: 'Mellum', icon: 'assets/icons/mellum.webp', group: 'instagram' },
   { id: 'projeto-bourbon', name: 'Bourbon Nutrição', icon: 'assets/icons/bourbon.webp', group: 'instagram' },
   { id: 'projeto-braufonet', name: 'BRAUFONET', icon: 'assets/icons/braufonet.webp', group: 'sites' },
-  { id: 'projeto-avcb', name: 'AVCB PE + PB', icon: 'assets/icons/avcb.webp', group: 'sites' },
+  { id: 'projeto-avcb', name: 'Sá Moraes · AVCB', icon: 'assets/icons/avcb.webp', group: 'sites' },
   { id: 'aluisio', name: 'Aluísio', icon: 'assets/icons/aluisio.webp', group: 'sites' },
   { id: 'apresentacao-piaui', name: 'UFOPiauí', icon: 'assets/icons/ufopiaui.webp', group: 'decks' },
   { id: 'apresentacao-cbu', name: 'CBU 2026', icon: 'assets/icons/cbu.webp', group: 'decks' }
