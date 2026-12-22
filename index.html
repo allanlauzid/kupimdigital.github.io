@@ -7,16 +7,10 @@
   <title>Kupim — Bem-vindo</title>
   <style>html { background: #111111; }</style>
   <script>
-    /* Entrada: completa na 1ª visita ou após 7 dias sem voltar; curta nas outras. */
+    /* Entrada sempre completa; quem pediu "reduzir movimento" vê só um esmaecimento. */
     (function () {
-      var root = document.documentElement, full = true;
-      try {
-        var key = "kupim:lastVisit", last = Number(localStorage.getItem(key)) || 0;
-        full = !last || Date.now() - last > 7 * 24 * 60 * 60 * 1000;
-        localStorage.setItem(key, String(Date.now()));
-      } catch (error) {}
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      root.classList.add("intro-anim", reduced ? "intro-reduced" : (full ? "intro-full" : "intro-short"));
+      document.documentElement.classList.add("intro-anim", reduced ? "intro-reduced" : "intro-full");
     })();
   </script>
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -207,7 +201,7 @@
     }
 
     /* ===== Entrada do site ===== */
-    /* Tempos (s): completa na 1ª visita / após 7 dias; curta nas outras. */
+    /* Tempos da entrada (s). */
     html.intro-full {
       --e-logo: 0.3s;  --e-logo-dur: 0.7s;
       --e-title: 0.7s; --e-title-step: 0.035s;
@@ -217,17 +211,6 @@
       --e-glow: 2.1s;
       --e-hint: 2.15s; --e-hint-dur: 0.55s;
       --e-arrow: 2.65s; --e-arrow-dur: 0.3s;
-    }
-
-    html.intro-short {
-      --e-logo: 0s;    --e-logo-dur: 0.4s;
-      --e-title: 0.05s; --e-title-step: 0.012s;
-      --e-sub: 0.15s;
-      --e-act: 0.15s;  --e-act-dur: 0.5s;
-      --e-talk: 0.2s;  --e-talk-dur: 0.6s; --e-drop: -46px;
-      --e-glow: 0.75s;
-      --e-hint: 0.5s;  --e-hint-dur: 0.3s;
-      --e-arrow: 0.75s; --e-arrow-dur: 0.18s;
     }
 
     @keyframes e-logo { from { opacity: 0; transform: scale(0.96); filter: blur(6px); } }
@@ -2379,8 +2362,7 @@
         automaticRedirect = window.setTimeout(redirectToPortfolio, countdownDuration);
       }
 
-      const entranceMs = root.classList.contains("intro-full") ? 2950
-        : root.classList.contains("intro-short") ? 950 : 400;
+      const entranceMs = root.classList.contains("intro-full") ? 2950 : 400;
       const entranceTimer = window.setTimeout(startCountdown, entranceMs);
 
       /* Clique ou tecla durante a entrada: termina tudo na hora. */
