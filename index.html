@@ -7,11 +7,8 @@
   <title>Kupim — Bem-vindo</title>
   <style>html { background: #111111; }</style>
   <script>
-    /* Entrada sempre completa; quem pediu "reduzir movimento" vê só um esmaecimento. */
-    (function () {
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.documentElement.classList.add("intro-anim", reduced ? "intro-reduced" : "intro-full");
-    })();
+    /* Entrada sempre completa, inclusive com "reduzir movimento" ativado. */
+    document.documentElement.classList.add("intro-anim", "intro-full");
   </script>
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -256,15 +253,9 @@
     }
     html.intro-anim .hint-arrow path + path { animation-delay: calc(var(--e-arrow) + var(--e-arrow-dur) * 0.7); animation-duration: calc(var(--e-arrow-dur) * 0.6); }
 
-    /* Reduzir movimento: tudo aparece junto, só com esmaecimento. */
-    @keyframes e-fade { from { opacity: 0; } }
-    html.intro-reduced #logoCanvas,
-    html.intro-reduced .intro-ui,
-    html.intro-reduced .intro-action,
-    html.intro-reduced .intro-topbar { animation: e-fade 0.4s ease-out backwards; }
 
     /* Clique ou tecla durante a entrada: termina tudo na hora. */
-    html.intro-skip:not(.intro-exit):not(.intro-exit-reduced) :is(#logoCanvas, .status .ch, .status-sub, .intro-action, .talk-button, .hint-text, .hint-arrow path, .intro-ui, .intro-topbar) { animation: none !important; }
+    html.intro-skip:not(.intro-exit) :is(#logoCanvas, .status .ch, .status-sub, .intro-action, .talk-button, .hint-text, .hint-arrow path, .intro-ui, .intro-topbar) { animation: none !important; }
 
     /* ===== Saída para o portfólio: "Cortina dourada" (parte 1) ===== */
     /* Tudo sai, sobra o ponto dourado no centro e o "Vamos conversar" no lugar. */
@@ -311,10 +302,6 @@
     html.intro-exit .hint-text { animation: x-unwrite 0.3s cubic-bezier(0.5, 0, 0.75, 0) 0.2s forwards; }
     html.intro-exit .talk-button { animation: none; }
 
-    html.intro-exit-reduced .intro-ui,
-    html.intro-exit-reduced .intro-action,
-    html.intro-exit-reduced #logoCanvas,
-    html.intro-exit-reduced .intro-hint { animation: x-fade 0.25s ease forwards; }
 
     /* ===== Modal de contato (mesmo do portfólio) ===== */
     .contact-modal {
@@ -2300,7 +2287,6 @@
       const actions = document.querySelector("[data-intro-actions]");
       const countdownDuration = 10000;
       const root = document.documentElement;
-      const reducedMotion = root.classList.contains("intro-reduced");
       let countdownEnd = 0;
       let countdownInterval;
       let automaticRedirect;
@@ -2333,10 +2319,10 @@
         window.clearInterval(countdownInterval);
         window.clearTimeout(automaticRedirect);
         try { sessionStorage.setItem("kupim:fromIntro", "1"); } catch (error) {}
-        root.classList.add("intro-skip", reducedMotion ? "intro-exit-reduced" : "intro-exit");
+        root.classList.add("intro-skip", "intro-exit");
         window.setTimeout(() => {
           window.location.href = "portfolio.html";
-        }, reducedMotion ? 260 : 720);
+        }, 720);
       }
 
       function updateCountdown() {
@@ -2362,7 +2348,7 @@
         automaticRedirect = window.setTimeout(redirectToPortfolio, countdownDuration);
       }
 
-      const entranceMs = root.classList.contains("intro-full") ? 2950 : 400;
+      const entranceMs = 2950;
       const entranceTimer = window.setTimeout(startCountdown, entranceMs);
 
       /* Clique ou tecla durante a entrada: termina tudo na hora. */

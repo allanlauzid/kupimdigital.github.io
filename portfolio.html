@@ -25,8 +25,7 @@
       try {
         if (sessionStorage.getItem("kupim:fromIntro")) {
           sessionStorage.removeItem("kupim:fromIntro");
-          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          document.documentElement.classList.add(reduced ? "from-intro-reduced" : "from-intro");
+          document.documentElement.classList.add("from-intro");
         }
       } catch (error) {}
     })();

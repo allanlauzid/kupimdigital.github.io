@@ -277,7 +277,8 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* A cortina vinda da tela inicial roda mesmo com "reduzir movimento". */
+  html:not(.from-intro) *, html:not(.from-intro) *::before, html:not(.from-intro) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
@@ -531,10 +532,8 @@ body.drawer-open { overflow: hidden; }
 
 /* ===== Entrada vinda da tela inicial: "Cortina dourada" (parte 2) ===== */
 /* O ponto dourado vira uma linha, a linha abre a cortina e o hero sobe. */
-html.from-intro body::before,
-html.from-intro-reduced body::before { content: ""; position: fixed; z-index: 99; inset: 0; background: #111111; clip-path: inset(0 0 0 0); pointer-events: none; }
+html.from-intro body::before { content: ""; position: fixed; z-index: 99; inset: 0; background: #111111; clip-path: inset(0 0 0 0); pointer-events: none; }
 html.from-intro body::before { animation: f-curtain .65s cubic-bezier(.7,0,.2,1) .42s forwards; }
-html.from-intro-reduced body::before { animation: f-fade .35s ease forwards; }
 html.from-intro body::after { content: ""; position: fixed; z-index: 99; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 5px; background: #e5b567; pointer-events: none; animation: f-line .42s cubic-bezier(.65,0,.25,1) forwards, f-fade .35s ease .78s forwards; }
 @keyframes f-line { to { width: 100vw; height: 2px; margin: -1px 0 0 -50vw; border-radius: 1px; } }
 @keyframes f-curtain { to { clip-path: inset(50% 0 50% 0); } }
