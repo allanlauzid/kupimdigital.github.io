@@ -191,9 +191,21 @@ function goToProject(id) {
   let ringTimer;
 
   /* Aparece a partir de "Cada projeto pede..." e some ao voltar para o hero. */
+  /* Perto do fim da página, o botão sobe junto com o rodapé e flutua acima dele. */
+  const footer = document.querySelector('.footer');
+  function updateLift() {
+    if (!footer) return;
+    const mobile = window.innerWidth <= 720;
+    const base = mobile ? 18 : 28;      /* distância normal até a borda de baixo (CSS) */
+    const margin = mobile ? 20 : 28;    /* folga acima do rodapé */
+    const footerFromBottom = window.innerHeight - footer.getBoundingClientRect().top;
+    fab.style.setProperty('--lift', `${Math.max(0, Math.round(footerFromBottom + margin - base))}px`);
+  }
+
   let ticking = false;
   function updateVisibility() {
     ticking = false;
+    updateLift();
     const show = projects.getBoundingClientRect().top < window.innerHeight * 0.55;
     if (show === fab.classList.contains('is-visible')) return;
     fab.classList.toggle('is-visible', show);

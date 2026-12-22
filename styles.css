@@ -430,7 +430,7 @@ button { font: inherit; }
 
 /* ===== Botão flutuante de projetos ===== */
 .launcher-nojs { margin: 0; padding-left: 20px; line-height: 1.8; }
-.fab { --fab: 64px; position: fixed; z-index: 90; right: max(28px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); width: var(--fab); height: var(--fab); visibility: hidden; transform: translateX(calc(100% + 60px)); transition: transform .5s cubic-bezier(.6,-.5,.7,.4), visibility 0s linear .5s; }
+.fab { --fab: 64px; --lift: 0px; translate: 0 calc(-1 * var(--lift)); position: fixed; z-index: 90; right: max(28px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); width: var(--fab); height: var(--fab); visibility: hidden; transform: translateX(calc(100% + 60px)); transition: transform .5s cubic-bezier(.6,-.5,.7,.4), visibility 0s linear .5s; }
 .fab.is-visible { visibility: visible; transform: none; transition: transform .85s cubic-bezier(.3,1.65,.45,1), visibility 0s; }
 .fab-float { position: relative; width: 100%; height: 100%; animation: fab-float 4.2s ease-in-out infinite alternate; }
 .fab.is-ring .fab-float { animation-play-state: paused; }
