@@ -692,7 +692,65 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
     }
-  </style>
+      /* ===== Entrada do portal (10 cliques no logo) ===== */
+    @font-face { font-family: "Archivo Black"; src: url("assets/fonts/archivo-black.woff2") format("woff2"); font-display: swap; }
+    .kp, .kp * { box-sizing: border-box; }
+    .kp { position: fixed; z-index: 8; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .kp[hidden], .kp-end[hidden] { display: none; }
+    .kp > * { pointer-events: auto; }
+    .kp-field { position: relative; width: min(92vw, 540px); padding-right: 60px; }
+    .kp-row { position: relative; height: 92px; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); align-items: center; justify-items: center; border-bottom: 3px solid #fff; }
+    .kp.err .kp-row { border-color: #f0b5a3; }
+    .kp-row span { width: 46px; height: 60px; display: grid; place-items: center; color: #fff; font: 700 44px/1 "DM Sans", Arial, sans-serif; }
+    .kp-row svg, .kp-fly { width: 46px; height: 46px; overflow: visible; fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+    .kp.cpf .kp-row span { width: 100%; font-size: clamp(24px, 6.6vw, 36px); }
+    .kp.cpf .kp-row svg { width: min(100%, 38px); height: auto; aspect-ratio: 1; stroke-width: 2.4; }
+    .kp-auth { position: relative; width: min(92vw, 340px); min-height: 58px; margin-top: 6px; padding: 7px 18px; border: 1.5px solid var(--gold); background: none; color: #fff; font: 700 16px/1.35 "DM Sans", Arial, sans-serif; text-align: left; overflow: hidden; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+    .kp-auth[hidden] { display: none; }
+    .kp-auth > * { position: relative; display: block; }
+    .kp-auth small { color: #cfcfcf; font-size: 15px; font-weight: 400; }
+    .kp-auth::before { content: ""; position: absolute; inset: 0; background: rgba(210, 168, 90, .38); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+    .kp-auth.hold::before { transform: none; transition: transform 3s linear; }
+    .kp-sheet { width: min(100% - 32px, 420px); margin: auto; padding: 24px; border: 0; background: #f1f0e8; color: #171713; font: 500 17px/1.45 "DM Sans", Arial, sans-serif; }
+    .kp-sheet::backdrop { background: rgba(0, 0, 0, .65); }
+    .kp-sheet h2 { margin-bottom: 6px; font-size: 21px; line-height: 1.25; }
+    .kp-sheet button { display: block; width: 100%; min-height: 54px; padding: 0 14px; border: 0; border-bottom: 1px solid #c4c1b3; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .kp-sheet button[aria-pressed="true"] { background: var(--gold); font-weight: 700; }
+    .kp-sheet button:last-child { width: auto; margin-top: 16px; padding: 0 22px; border: 2px solid #171713; font-weight: 700; }
+    .kp-ph { position: absolute; inset: 0; padding: 0 6px; display: flex; align-items: center; justify-content: center; color: #cfcfcf; font: 500 17px/1.35 "DM Sans", Arial, sans-serif; text-align: center; pointer-events: none; transition: opacity .2s; }
+    .kp.has .kp-ph { opacity: 0; }
+    .kp input { position: absolute; z-index: 1; left: 0; top: 0; width: calc(100% - 60px); height: 92px; padding: 0; border: 0; outline: 0; background: transparent; color: transparent; caret-color: transparent; font-size: 20px; text-align: center; cursor: text; }
+    .kp input:focus-visible + .kp-row { box-shadow: 0 4px 0 var(--gold); }
+    .kp-side { position: absolute; right: 0; top: 0; width: 48px; height: 96px; display: grid; }
+    .kp-side button { width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; transition: color .18s, transform .18s; }
+    .kp-side button:hover { color: var(--gold); }
+    .kp-side button:active { transform: scale(.88); }
+    .kp-side svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .kp-side .lash { transition: opacity .25s; }
+    .kp-side .open { opacity: 0; transition: opacity .25s; }
+    .kp-side [aria-pressed="true"] .lash { opacity: 0; }
+    .kp-side [aria-pressed="true"] .open { opacity: 1; }
+    .kp-msg { width: min(92vw, 540px); min-height: 78px; margin-top: 18px; color: #fff; font: 500 17px/1.45 "DM Sans", Arial, sans-serif; text-align: center; text-wrap: balance; }
+    .kp-cancel { position: fixed; left: 50%; bottom: calc(clamp(16px, 5vh, 48px) + var(--kb, 0px)); min-width: 180px; min-height: 52px; padding: 0 28px; border: 1.5px solid #fff; border-radius: 0; background: transparent; color: #fff; font: 700 16px/1 "DM Sans", Arial, sans-serif; letter-spacing: .1em; cursor: pointer; translate: -50% 0; transition: background .18s, color .18s; }
+    @media (hover: hover) { .kp-cancel:hover { background: #fff; color: #111; } }
+    .kp :focus-visible:not(input) { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .kp-arrow { position: fixed; z-index: 9; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .kp-fly { position: fixed; z-index: 12; left: 0; top: 0; pointer-events: none; }
+    .kp-plus { position: fixed; z-index: 20; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; pointer-events: none; }
+    .kp-plus path { fill: var(--gold); }
+    .kp-end { position: fixed; z-index: 30; inset: 0; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: var(--gold); color: #171713; font: 500 17px/1.45 "DM Sans", Arial, sans-serif; text-align: center; }
+    .kp-bi { display: flex; align-items: baseline; white-space: nowrap; font: 400 clamp(20px, 5.9vw, 58px)/1.2 "Archivo Black", Impact, sans-serif; letter-spacing: -.045em; }
+    .kp-bi b { margin-left: 0; font-weight: 400; color: #fffef8; }
+    .kp-bi i { font-style: normal; display: inline-grid; grid-template-columns: 0fr; opacity: 0; }
+    .kp-bi i span { min-width: 0; overflow: hidden; }
+    .kp-bi.on b { margin-left: .24em; transition: margin .7s cubic-bezier(.7,0,.2,1); }
+    .kp-bi.on i { grid-template-columns: 1fr; opacity: 1; transition: grid-template-columns .7s cubic-bezier(.7,0,.2,1), opacity .7s; }
+    body.kp-on [data-logo-hover-target], body.kp-on [data-logo-cube-scene], body.kp-on .intro-actions { pointer-events: none; }
+    .kp.lock .kp-field, .kp.lock .kp-side { filter: grayscale(1); opacity: .38; pointer-events: none; }
+    @keyframes kp-pulse { 50% { transform: scale(1.1); box-shadow: 0 0 0 14px rgba(229, 181, 103, 0); } 0% { box-shadow: 0 0 0 0 rgba(229, 181, 103, .8); } }
+    body.kp-lock .talk-button { animation: kp-pulse 1.1s ease-in-out infinite !important; }
+    @media (prefers-reduced-motion: reduce) { body.kp-lock .talk-button { animation: none !important; outline: 4px solid var(--gold); outline-offset: 4px; } }
+</style>
 </head>
 
 <body>
@@ -2396,7 +2454,7 @@
       });
 
       window.addEventListener("kupim:animation-complete", () => {
-        if (waitForAnimation) {
+        if (waitForAnimation && !document.body.classList.contains("kp-on")) {
           redirectToPortfolio();
         }
       });
@@ -2452,7 +2510,168 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       });
 
+      /* usado pela entrada do portal */
+      let left = countdownDuration;
+      const halt = () => { window.clearTimeout(entranceTimer); window.clearInterval(countdownInterval); window.clearTimeout(automaticRedirect); };
+      window.kupimIntro = {
+        pause() { if (countdownStopped) return; left = countdownStarted ? Math.max(1000, countdownEnd - performance.now()) : countdownDuration; countdownStarted = true; halt(); },
+        resume() { if (countdownStopped || redirected) return; halt(); countdownEnd = performance.now() + left; updateCountdown(); countdownInterval = window.setInterval(updateCountdown, 200); automaticRedirect = window.setTimeout(redirectToPortfolio, left); },
+        restart() { left = countdownDuration; this.resume(); }
+      };
+
       updateCountdown();
+    })();
+  </script>
+  <form class="kp" data-kp hidden novalidate aria-label="Entrar no Portal do Cliente">
+    <div class="kp-field">
+      <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14" aria-label="Digite seu CPF" aria-describedby="kp-msg">
+      <div class="kp-row" aria-hidden="true"><div class="kp-ph"></div></div>
+      <div class="kp-side">
+        <button type="button" data-eye aria-pressed="false" aria-label="Mostrar números"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="lash"><path d="M3 10c2.6 3.4 5.6 5 9 5s6.400-1.600 9-5M12 15v3.200M6.300 13.400 4.500 16M17.700 13.400l1.800 2.600"/></g><g class="open"><path d="M2.500 12C5 7.900 8.200 5.800 12 5.800s7 2.100 9.500 6.200c-2.500 4.100-5.700 6.200-9.500 6.200S5 16.100 2.500 12Z"/><circle cx="12" cy="12" r="2.900"/></g></svg></button>
+        <button type="button" data-back aria-label="Apagar o último número"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500h11.500v13H9L3 12ZM12 9.500l5 5M17 9.500l-5 5"/></svg></button>
+      </div>
+    </div>
+    <p class="kp-msg" id="kp-msg" role="status"></p>
+    <button type="button" class="kp-auth" data-auth hidden><span>Abrir autenticador</span><small>Segure para trocar de aplicativo</small></button>
+    <button type="button" class="kp-cancel" data-cancel>CANCELAR</button>
+  </form>
+  <svg class="kp-arrow" data-kp-arrow aria-hidden="true" hidden><path/><path/></svg>
+  <div class="kp-end" data-kp-end hidden role="status"><div class="kp-bi" role="img" aria-label="Kupim Branding Intelligence">Kupim<b>B</b><i><span>randing</span></i><b>I</b><i><span>ntelligence</span></i></div><p data-kp-end-t>Abrindo o portal</p></div>
+  <script>
+    /* Entrada do portal: 10 cliques no logo */
+    (() => {
+      "use strict";
+      const PORTAL = "https://kupim-portal.allanlauzid.workers.dev";
+      let dev = "", cpf = "", ticket = ""; try { dev = localStorage.getItem("kbi:d") || ""; } catch {}
+      if (!/^[0-9a-f]{32}$/.test(dev)) { dev = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem("kbi:d", dev); } catch {} }
+      const call = async (p, b) => { try { const r = await fetch(PORTAL + "/api/site/" + p, { method: "POST", credentials: "omit", headers: { "content-type": "application/json", "x-k": "1" }, body: JSON.stringify({ ...b, dev }) }); return { ok: r.ok, ...await r.json() }; } catch { return { error: "Sem conexão com o portal. Tente de novo." }; } };
+      const valid = d => d.length === 11 && !/^(\d)\1+$/.test(d) && [9, 10].every(n => { let t = 0; for (let i = 0; i < n; i++) t += d[i] * (n + 1 - i); return t * 10 % 11 % 10 === +d[n]; });
+      const $ = s => document.querySelector(s), intro = window.kupimIntro;
+      const box = $("[data-kp]"), input = box.querySelector("input"), row = box.querySelector(".kp-row"), ph = box.querySelector(".kp-ph"), auth = $("[data-auth]"), msg = $("#kp-msg"), eye = $("[data-eye]"), back = $("[data-back]"), cancel = $("[data-cancel]"), arrow = $("[data-kp-arrow]"), end = $("[data-kp-end]"), talk = $("[data-contact-open]");
+      const ui = $(".intro-ui"), act = $("[data-intro-actions]"), canvas = $("#logoCanvas"), cube = $("[data-logo-cube-scene]"), hint = $(".intro-hint");
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
+      const K = '<path stroke="#fff" d="M39.989 49 27.779 33.388l-4.199 3.209V49h-7.119V15h7.119v15.419L38.903 15h8.301L32.677 29.382 48.386 49Z"/><path stroke="#d2a85a" d="M52.578 16.135v4.923h-2.727v-4.923h-4.814v-2.703h4.814V8.510h2.727v4.922h4.850v2.703Z"/>';
+      const star = '<svg viewBox="14 6 46 46">' + K + "</svg>";
+      /* mola: desenha a curva real de um oscilador amortecido */
+      const spring = (z, w) => { const p = []; for (let i = 0; i <= 40; i++) { const t = i / 40, d = w * Math.sqrt(1 - z * z); p.push((1 - Math.exp(-z * w * t) * (Math.cos(d * t) + z * w / d * Math.sin(d * t))).toFixed(4)); } p[40] = 1; return "linear(" + p.join(",") + ")"; };
+      const SP = spring(.52, 15), SOFT = spring(.72, 11), run = (el, k, o) => el.animate(k, { duration: calm ? 1 : 700, easing: SP, fill: "both", ...o, ...(calm ? { delay: 0, duration: 1 } : {}) });
+      let on = false, busy = false, left = 5, clicks = 0, idle, anims = [], show = false, slots = [], st = "cpf", prev = "";
+      const phone = /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1100);
+      /* o mesmo campo recebe o CPF e depois o codigo */
+      function stage(n) {
+        st = n; const c = n === "code", k = c ? 6 : 11; input.value = ""; prev = ""; show = false; eye.setAttribute("aria-pressed", "false"); box.classList.toggle("cpf", !c); box.classList.remove("err", "has"); row.style.setProperty("--n", k);
+        slots.forEach(x => x.remove()); slots = Array.from({ length: k }, () => row.insertBefore(document.createElement("span"), ph)); ph.textContent = c ? "Digite o código de autenticação" : "Digite seu CPF"; input.setAttribute("aria-label", ph.textContent); input.autocomplete = c ? "one-time-code" : "off"; auth.hidden = !c || !phone;
+        if (c && phone) run(auth, [{ scale: .6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 750, delay: 120 }); run(ph, [{ transform: "translateY(26px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 750, fill: "backwards" });
+      }
+
+      /* 10 cliques no logo; no 3o a contagem pausa; 2 s parado zera */
+      addEventListener("click", e => {
+        if (on || document.body.classList.contains("kp-on") || e.target.closest("a,button,.contact-modal")) return;
+        const u = Math.min(innerWidth * .15, innerHeight * .16, 150), hw = Math.max(130, u * 2.6), hh = Math.max(80, u * 1.15);
+        if (Math.abs(e.clientX - innerWidth / 2) > hw || Math.abs(e.clientY - innerHeight / 2) > hh) return;
+        clicks++; clearTimeout(idle);
+        if (clicks === 3) intro.pause();
+        if (clicks >= 10) { clicks = 0; open(); return; }
+        idle = setTimeout(() => { if (clicks >= 3) intro.resume(); clicks = 0; }, 2000);
+      }, true);
+
+      async function open() {
+        on = busy = true; intro.pause(); document.body.classList.add("kp-on");
+        const T = .55;
+        anims = [
+          run(canvas, [{ scale: 1, opacity: 1 }, { scale: 1.09, opacity: 1, offset: .3, easing: "cubic-bezier(.6,0,.9,.3)" }, { scale: .2, opacity: 0 }], { duration: 620, easing: "cubic-bezier(.3,0,.4,1)" }),
+          run(cube, [{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: "ease" }),
+          run(ui, [{ translate: "0 0", opacity: 1 }, { translate: "0 16px", opacity: 1, offset: .32, easing: "cubic-bezier(.6,0,.9,.3)" }, { translate: "0 -60vh", opacity: 0 }], { duration: 640, delay: 60, easing: "cubic-bezier(.3,0,.4,1)" }),
+          run(act, [{ translate: "0 0" }, { translate: "0 -16px", offset: .32, easing: "cubic-bezier(.6,0,.9,.3)" }, { translate: "0 260px" }], { duration: 640, delay: 110, easing: "cubic-bezier(.3,0,.4,1)" }),
+          run(hint, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease" })];
+        await wait(520); act.style.visibility = "hidden"; reset(); box.hidden = false; place();
+        const c = [run(box.querySelector(".kp-field"), [{ scale: .3, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 900 }), run(cancel, [{ transform: "translateY(180px)" }, { transform: "none" }], { duration: 900, delay: 90 })];
+        [...box.querySelectorAll(".kp-side button")].forEach((b, i) => run(b, [{ scale: 0 }, { scale: 1 }], { duration: 700, delay: 260 + i * 90 }));
+        input.focus({ preventScroll: true }); busy = false; if (left <= 0) lock(); await c[0].finished;
+      }
+      async function close() {
+        if (busy) return; busy = true; input.blur(); hideArrow(); fall();
+        run(cancel, [{ transform: "none" }, { transform: "translateY(-14px)", offset: .3 }, { transform: "translateY(200px)" }], { duration: 480, easing: "cubic-bezier(.5,0,.8,.4)" });
+        const f = run(box.querySelector(".kp-field"), [{ scale: 1, opacity: 1 }, { scale: 1.05, opacity: 1, offset: .3 }, { scale: .3, opacity: 0 }], { duration: 460, delay: 260, easing: "cubic-bezier(.5,0,.8,.4)" });
+        msg.textContent = ""; await f.finished; box.hidden = true; act.style.visibility = ""; document.body.classList.remove("kp-lock");
+        const back = [
+          run(canvas, [{ scale: .2, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 950 }), run(cube, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease" }),
+          run(ui, [{ translate: "0 -60vh", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 1000, delay: 60, easing: SOFT }), run(act, [{ translate: "0 260px" }, { translate: "0 0" }], { duration: 950, delay: 110 }), run(hint, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 700, easing: "ease" })];
+        await Promise.all(back.map(a => a.finished)); [...anims, ...back].forEach(a => a.cancel()); on = busy = false; document.body.classList.remove("kp-on"); intro.restart();
+      }
+
+      /* campo */
+      const draw = (from = 99) => { const v = input.value; box.classList.toggle("has", !!v); slots.forEach((s, i) => { const h = v[i] == null ? "" : show ? v[i] : star; if (s.dataset.h !== h) { s.dataset.h = h; s.innerHTML = h; if (h && i >= from) run(s, [{ scale: .1, rotate: "-90deg" }, { scale: 1, rotate: "0deg" }], { duration: 650 }); } }); };
+      const reset = () => stage("cpf");
+      input.addEventListener("input", () => { input.value = input.value.replace(/\D/g, "").slice(0, slots.length); const v = input.value; if (v) { box.classList.remove("err"); hideArrow(); } draw(v.startsWith(prev) ? prev.length : 0); prev = v; if (v.length === slots.length) send(); });
+      const caret = () => { const n = input.value.length; input.setSelectionRange(n, n); };
+      input.addEventListener("focus", caret); input.addEventListener("select", () => { if (input.selectionStart !== input.value.length) caret(); });
+      input.addEventListener("click", async () => { caret(); if (input.value || busy) return; try { const m = (await navigator.clipboard.readText()).replace(/[\s.-]/g, "").match(st === "code" ? /^\d{6}$/ : /^\d{11}$/); if (m && !input.value) { input.value = m[0]; input.dispatchEvent(new Event("input")); } } catch {} });
+      eye.addEventListener("click", () => { show = !show; eye.setAttribute("aria-pressed", show); eye.setAttribute("aria-label", show ? "Esconder números" : "Mostrar números"); draw(0); input.focus({ preventScroll: true }); });
+      back.addEventListener("click", () => { if (busy) return; if (!input.value && st === "code") { msg.textContent = ""; hideArrow(); stage("cpf"); input.focus({ preventScroll: true }); return; } input.value = input.value.slice(0, -1); prev = input.value; draw(); input.focus({ preventScroll: true }); });
+      back.addEventListener("pointerdown", e => e.preventDefault()); eye.addEventListener("pointerdown", e => e.preventDefault());
+      box.addEventListener("submit", e => { e.preventDefault(); if (input.value.length === slots.length) send(); }); cancel.addEventListener("click", close);
+      addEventListener("keydown", e => { if (e.key === "Escape" && on && !document.querySelector("dialog[open]") && !box.hidden && $("[data-contact-modal]").hidden) close(); });
+
+      const shake = () => run(row, [{ translate: 0 }, { translate: "-12px" }, { translate: "10px" }, { translate: "-6px" }, { translate: "3px" }, { translate: 0 }], { duration: 420, easing: "ease-out", fill: "none" }).finished;
+      async function send() {
+        if (busy) return; busy = true; const v = input.value, c = st === "code";
+        if (!c && !valid(v)) { box.classList.add("err"); msg.textContent = "Confira o CPF."; await shake(); busy = false; return; }
+        const r = await call(c ? "login" : "cpf", c ? { cpf, code: v } : { cpf: v });
+        if (r.ok) {
+          msg.textContent = ""; if (c) { ticket = r.t; return win(); } cpf = v;
+          await Promise.all(slots.map((x, i) => run(x, [{ transform: "none", opacity: 1 }, { transform: "translateY(8px)", opacity: 1, offset: .3 }, { transform: "translateY(-54px)", opacity: 0 }], { duration: 380, delay: i * 18, easing: "cubic-bezier(.5,0,.8,.5)" }).finished));
+          stage("code"); busy = false; input.focus({ preventScroll: true }); return;
+        }
+        if (r.locked) left = 0; else if (r.left == null) { box.classList.add("err"); msg.textContent = r.error; await shake(); busy = false; return; } else left = r.left;
+        prev = ""; box.classList.add("err"); await shake(); fall(); input.value = ""; draw(); busy = false; if (left <= 0) return lock();
+        msg.textContent = (c ? "Código incorreto. Confira com cuidado o aplicativo autenticador." : "Não encontramos este CPF.") + ` Você ainda tem ${left} ${left === 1 ? "tentativa" : "tentativas"}. Precisa de ajuda? Fale com a Kupim.`; pointTo(); input.focus({ preventScroll: true });
+      }
+
+      /* abrir o autenticador: o primeiro toque escolhe, segurar 3 s troca */
+      const APPS = [["Google Authenticator", "googleauthenticator", "com.google.android.apps.authenticator2"], ["Microsoft Authenticator", "msauthv2", "com.azure.authenticator"], ["Authy", "authy", "com.authy.authy"]];
+      let app = null; try { app = localStorage.getItem("kbi:a"); } catch {}
+      const openApp = n => { const [, u, k] = APPS[n]; location.href = /Android/i.test(navigator.userAgent) ? `intent://#Intent;scheme=${u};package=${k};S.browser_fallback_url=${encodeURIComponent("https://play.google.com/store/apps/details?id=" + k)};end` : u + "://"; };
+      function pick() {
+        const d = document.createElement("dialog"); d.className = "kp-sheet"; d.setAttribute("aria-label", "Aplicativo autenticador"); d.innerHTML = "<h2>Qual aplicativo você usa?</h2><p>Vamos lembrar da escolha neste aparelho.</p>" + APPS.map((x, i) => `<button type="button" data-n="${i}" aria-pressed="${app === String(i)}">${x[0]}</button>`).join("") + '<button type="button">Fechar</button>';
+        d.onclick = e => { const b = e.target.closest("button"); if (!b && e.target !== d) return; d.close(); if (b?.dataset.n) { app = b.dataset.n; try { localStorage.setItem("kbi:a", app); } catch {} openApp(app); } }; d.onclose = () => d.remove(); document.body.append(d); d.showModal();
+      }
+      let ht, held = false; const stop = () => { clearTimeout(ht); auth.classList.remove("hold"); }, press = () => { held = false; if (app == null) return; auth.classList.add("hold"); ht = setTimeout(() => { held = true; stop(); pick(); }, 3000); };
+      auth.addEventListener("pointerdown", press); ["pointerup", "pointerleave", "pointercancel", "keyup"].forEach(k => auth.addEventListener(k, stop)); auth.addEventListener("contextmenu", e => e.preventDefault()); auth.addEventListener("keydown", e => { if (!e.repeat && (e.key === "Enter" || e.key === " ")) press(); });
+      auth.addEventListener("click", () => { if (held) { held = false; return; } APPS[app] ? openApp(app) : pick(); });
+      function lock() { input.disabled = true; input.blur(); box.classList.add("lock"); auth.hidden = true; document.body.classList.add("kp-lock"); msg.textContent = "Acesso bloqueado neste aparelho. Fale com a Kupim para liberar."; pointTo(); }
+
+      /* seta animada ate o botao de contato */
+      function pointTo() {
+        const m = msg.getBoundingClientRect(), b = talk.getBoundingClientRect(), f = box.querySelector(".kp-field").getBoundingClientRect(), x2 = b.left + b.width * .5, y2 = b.bottom + 16, x1 = Math.min(f.right - 24, x2 - 20), y1 = f.top - 14, cx = x1 + (x2 - x1) * .05, cy = y2 + (y1 - y2) * .25, a = Math.atan2(y2 - cy, x2 - cx), h = 15, [p, q] = arrow.querySelectorAll("path");
+        if (y1 - y2 < 40) return; p.setAttribute("d", `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`); q.setAttribute("d", `M${x2 - h * Math.cos(a - .55)} ${y2 - h * Math.sin(a - .55)}L${x2} ${y2}L${x2 - h * Math.cos(a + .55)} ${y2 - h * Math.sin(a + .55)}`);
+        arrow.removeAttribute("hidden"); arrow.style.display = ""; [p, q].forEach((e, i) => { const n = e.getTotalLength(); e.style.strokeDasharray = n; run(e, [{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: i ? 200 : 520, delay: i ? 480 : 0, easing: "cubic-bezier(.45,0,.3,1)" }); });
+        if (!calm) arrow.animate([{ translate: "0 0" }, { translate: "3px -8px" }, { translate: "0 0" }], { duration: 900, delay: 760, iterations: 3, easing: "ease-in-out" });
+      }
+      function hideArrow() { arrow.setAttribute("hidden", ""); arrow.style.display = "none"; }
+
+      const fly = () => slots.filter(s => s.innerHTML).map(s => { const r = s.getBoundingClientRect(), d = document.createElement("div"); d.innerHTML = star; const e = d.firstChild; e.setAttribute("class", "kp-fly"); document.body.append(e); return { e, x: r.left + (r.width - 46) / 2, y: r.top + (r.height - 46) / 2, a: 0 }; });
+      /* gravidade: cada asterisco cai girando */
+      function fall() {
+        const F = calm ? [] : fly(); slots.forEach(s => { s.innerHTML = ""; s.dataset.h = ""; }); if (!F.length) return; F.forEach(o => { o.vx = (Math.random() - .5) * 260; o.vy = -160 - Math.random() * 260; o.va = (Math.random() - .5) * 900; }); let t0;
+        requestAnimationFrame(function f(t) { const d = Math.min(.033, (t - (t0 ?? t)) / 1000); t0 = t; let n = 0; for (const o of F) { o.vy += 2600 * d; o.x += o.vx * d; o.y += o.vy * d; o.a += o.va * d; o.e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.a}deg)`; if (o.y < innerHeight + 80) n++; } if (n) requestAnimationFrame(f); else F.forEach(o => o.e.remove()); });
+      }
+      /* os asteriscos se juntam no +, que cresce ate cobrir a tela */
+      async function win() {
+        input.blur(); hideArrow(); msg.textContent = ""; if (show) { show = false; draw(0); await wait(250); }
+        const F = fly(); slots.forEach(s => { s.innerHTML = ""; }); const X = innerWidth / 2 - 23, Y = innerHeight / 2 - 23;
+        run(box, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease" }); run(talk, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease" });
+        await Promise.all(F.map((o, i) => run(o.e, [{ transform: `translate(${o.x}px,${o.y}px)` }, { transform: `translate(${o.x + (o.x - X) * .12}px,${o.y - 20}px) rotate(-20deg)`, offset: .3 }, { transform: `translate(${X}px,${Y}px) rotate(180deg) scale(.5)` }], { duration: 620, delay: i * 45, easing: "cubic-bezier(.5,0,.7,.6)" }).finished));
+        F.forEach(o => o.e.remove()); const p = document.createElement("div"); p.innerHTML = '<svg class="kp-plus" viewBox="0 0 60 60"><path d="M20 0h20v20h20v20H40v20H20V40H0V20h20Z"/></svg>'; const e = p.firstChild; document.body.append(e);
+        await run(e, [{ scale: .3, rotate: "-90deg" }, { scale: 1, rotate: "0deg" }], { duration: 620 }).finished; const S = Math.hypot(innerWidth, innerHeight) / 20 * 1.6;
+        await run(e, [{ scale: 1 }, { scale: .8, offset: .22 }, { scale: S }], { duration: 760, easing: "cubic-bezier(.7,0,.6,1)" }).finished; end.hidden = false; e.remove(); const bi = end.querySelector(".kp-bi"); run(bi, [{ scale: .6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 700 }); run(end.querySelector("p"), [{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }], { duration: 500, delay: 1300, easing: SOFT }); await wait(520); bi.classList.add("on"); await wait(1700); location.href = PORTAL + "/chegada#" + ticket;
+      }
+      addEventListener("pageshow", e => { if (e.persisted && !end.hidden) location.reload(); });
+
+      /* teclado do celular: o campo e o CANCELAR ficam acima dele */
+      const vv = window.visualViewport;
+      function place() { if (!vv) return; const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); box.style.setProperty("--kb", kb + "px"); box.style.height = vv.height + "px"; box.style.top = vv.offsetTop + "px"; if (!arrow.hasAttribute("hidden")) pointTo(); }
+      vv?.addEventListener("resize", place); vv?.addEventListener("scroll", place); hideArrow();
     })();
   </script>
 </body>
