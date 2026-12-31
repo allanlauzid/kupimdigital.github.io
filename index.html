@@ -705,7 +705,15 @@
     .kp-row svg, .kp-fly { width: 46px; height: 46px; overflow: visible; fill: none; stroke-width: 1.8; stroke-linejoin: round; }
     .kp.cpf .kp-row span { width: 100%; font-size: clamp(24px, 6.6vw, 36px); }
     .kp.cpf .kp-row svg { width: min(100%, 38px); height: auto; aspect-ratio: 1; stroke-width: 2.4; }
-    .kp-auth { position: relative; width: min(92vw, 340px); min-height: 58px; margin-top: 6px; padding: 7px 18px; border: 1.5px solid var(--gold); background: none; color: #fff; font: 700 16px/1.35 "DM Sans", Arial, sans-serif; text-align: left; overflow: hidden; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+    .kp-auth { position: fixed; z-index: 10; right: 0; bottom: calc(clamp(16px, 5vh, 48px) + 84px); width: auto; max-width: 230px; min-height: 60px; padding: 8px 16px; border: 1.5px solid var(--gold); border-right: 0; background: #111; color: #fff; font: 700 16px/1.35 "DM Sans", Arial, sans-serif; text-align: left; overflow: hidden; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+    .kp-auth svg { display: none; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .kp-auth.mini { width: 66px; min-height: 66px; padding: 0; place-items: center; }
+    .kp-auth.mini:not([hidden]) { display: grid; }
+    .kp-auth.mini svg { display: block; }
+    .kp-auth.mini span, .kp-auth.mini small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .kp.kbd .kp-auth { visibility: hidden; }
+    .kp-sos { min-height: 50px; margin-bottom: 14px; padding: 0 24px; border: 0; background: var(--gold); color: #171713; font: 700 17px/1.2 "DM Sans", Arial, sans-serif; cursor: pointer; }
+    .kp-sos[hidden] { display: none; }
     .kp-auth[hidden] { display: none; }
     .kp-auth > * { position: relative; display: block; }
     .kp-auth small { color: #cfcfcf; font-size: 15px; font-weight: 400; }
@@ -2200,8 +2208,23 @@
         }, 120);
       });
 
+      /* No toque, cada toque age como o mouse sobre o logo e o efeito
+         continua entre um toque e outro. */
+      let touchHoverTimer;
+
+      function endLogoHover() {
+        window.clearTimeout(touchHoverTimer);
+        logoIsHovered = false;
+        hoverPulseStart = Number.NEGATIVE_INFINITY;
+        document.body.classList.remove("logo-is-hovered");
+      }
+
       logoHoverTarget.addEventListener("pointerenter", event => {
-        if (preciseHover.matches) {
+        window.clearTimeout(touchHoverTimer);
+
+        if (event.pointerType === "touch" && logoIsHovered) {
+          addHoverStain(event, true);
+        } else if (preciseHover.matches || event.pointerType === "touch") {
           logoIsHovered = true;
           hoverPulseStart = performance.now();
           addHoverStain(event, true);
@@ -2289,10 +2312,13 @@
         cubeWheelTimer = window.setTimeout(finishCubeInteraction, 180);
       }, { passive: false });
 
-      logoHoverTarget.addEventListener("pointerleave", () => {
-        logoIsHovered = false;
-        hoverPulseStart = Number.NEGATIVE_INFINITY;
-        document.body.classList.remove("logo-is-hovered");
+      logoHoverTarget.addEventListener("pointerleave", event => {
+        if (event.pointerType === "touch") {
+          window.clearTimeout(touchHoverTimer);
+          touchHoverTimer = window.setTimeout(endLogoHover, 2000);
+        } else {
+          endLogoHover();
+        }
       });
 
       logoHoverTarget.addEventListener("click", () => {
@@ -2384,7 +2410,7 @@
       }
 
       function updateCountdown() {
-        const remaining = Math.max(0, countdownEnd - performance.now());
+        const remaining = countdownEnd ? Math.max(0, countdownEnd - performance.now()) : countdownDuration;
         const seconds = Math.ceil(remaining / 1000);
         countdownLabel.textContent = `Portfólio em ${seconds}s`;
         countdownLink.setAttribute(
@@ -2522,7 +2548,22 @@
       updateCountdown();
     })();
   </script>
+  <script>
+    /* modo MOCK: só abre com o passe de uso único criado no painel */
+    window.kbiReady = (async () => {
+      const API = "https://kupim-mock.allanlauzid.workers.dev", t = (location.hash.match(/^#mock=([0-9a-f]{64})$/) || [])[1]; let k = null;
+      try { k = sessionStorage.getItem("kbi:m"); } catch {}
+      if (t) history.replaceState(null, "", location.pathname); else if (!/^[0-9a-f]{64}$/.test(k || "")) return;
+      window.kupimIntro?.pause();
+      try {
+        const r = await fetch(API + "/api/mk/" + (t ? "open" : "js"), { method: "POST", credentials: "omit", headers: { "content-type": "application/json", "x-k": "1", ...(!t && { "x-mock": k }) }, body: JSON.stringify({ t }) }), j = await r.json();
+        if (!r.ok) throw 0; if (j.k) { k = j.k; sessionStorage.setItem("kbi:m", k); }
+        window.KBI = { site: 1, api: API, k }; const e = document.createElement("script"); e.textContent = j.js; document.head.append(e);
+      } catch { try { sessionStorage.removeItem("kbi:m"); } catch {} window.kupimIntro?.resume(); }
+    })();
+  </script>
   <form class="kp" data-kp hidden novalidate aria-label="Entrar no Portal do Cliente">
+    <button type="button" class="kp-sos" data-sos hidden>Pedir acesso</button>
     <div class="kp-field">
       <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="14" aria-label="Digite seu CPF" aria-describedby="kp-msg">
       <div class="kp-row" aria-hidden="true"><div class="kp-ph"></div></div>
@@ -2532,7 +2573,7 @@
       </div>
     </div>
     <p class="kp-msg" id="kp-msg" role="status"></p>
-    <button type="button" class="kp-auth" data-auth hidden><span>Abrir autenticador</span><small>Segure para trocar de aplicativo</small></button>
+    <button type="button" class="kp-auth" data-auth hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2"/><path d="M9.500 12l2 2 3.500-4"/></svg><span>Abrir autenticador</span><small>Segure para trocar de aplicativo</small></button>
     <button type="button" class="kp-cancel" data-cancel>CANCELAR</button>
   </form>
   <svg class="kp-arrow" data-kp-arrow aria-hidden="true" hidden><path/><path/></svg>
@@ -2541,13 +2582,13 @@
     /* Entrada do portal: 10 cliques no logo */
     (() => {
       "use strict";
-      const PORTAL = "https://kupim-portal.allanlauzid.workers.dev";
+      const REAL = "https://kupim-portal.allanlauzid.workers.dev", portal = () => window.KBI?.api || REAL;
       let dev = "", cpf = "", ticket = ""; try { dev = localStorage.getItem("kbi:d") || ""; } catch {}
       if (!/^[0-9a-f]{32}$/.test(dev)) { dev = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem("kbi:d", dev); } catch {} }
-      const call = async (p, b) => { try { const r = await fetch(PORTAL + "/api/site/" + p, { method: "POST", credentials: "omit", headers: { "content-type": "application/json", "x-k": "1" }, body: JSON.stringify({ ...b, dev }) }); return { ok: r.ok, ...await r.json() }; } catch { return { error: "Sem conexão com o portal. Tente de novo." }; } };
+      const call = async (p, b) => { await window.kbiReady; try { const r = await fetch(portal() + "/api/site/" + p, { method: "POST", credentials: "omit", headers: { "content-type": "application/json", "x-k": "1" }, body: JSON.stringify({ ...b, dev }) }); return { ok: r.ok, ...await r.json() }; } catch { return { error: "Sem conexão com o portal. Tente de novo." }; } };
       const valid = d => d.length === 11 && !/^(\d)\1+$/.test(d) && [9, 10].every(n => { let t = 0; for (let i = 0; i < n; i++) t += d[i] * (n + 1 - i); return t * 10 % 11 % 10 === +d[n]; });
       const $ = s => document.querySelector(s), intro = window.kupimIntro;
-      const box = $("[data-kp]"), input = box.querySelector("input"), row = box.querySelector(".kp-row"), ph = box.querySelector(".kp-ph"), auth = $("[data-auth]"), msg = $("#kp-msg"), eye = $("[data-eye]"), back = $("[data-back]"), cancel = $("[data-cancel]"), arrow = $("[data-kp-arrow]"), end = $("[data-kp-end]"), talk = $("[data-contact-open]");
+      const box = $("[data-kp]"), input = box.querySelector("input"), row = box.querySelector(".kp-row"), ph = box.querySelector(".kp-ph"), auth = $("[data-auth]"), sosB = $("[data-sos]"), msg = $("#kp-msg"), eye = $("[data-eye]"), back = $("[data-back]"), cancel = $("[data-cancel]"), arrow = $("[data-kp-arrow]"), end = $("[data-kp-end]"), talk = $("[data-contact-open]");
       const ui = $(".intro-ui"), act = $("[data-intro-actions]"), canvas = $("#logoCanvas"), cube = $("[data-logo-cube-scene]"), hint = $(".intro-hint");
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
       const K = '<path stroke="#fff" d="M39.989 49 27.779 33.388l-4.199 3.209V49h-7.119V15h7.119v15.419L38.903 15h8.301L32.677 29.382 48.386 49Z"/><path stroke="#d2a85a" d="M52.578 16.135v4.923h-2.727v-4.923h-4.814v-2.703h4.814V8.510h2.727v4.922h4.850v2.703Z"/>';
@@ -2555,12 +2596,13 @@
       /* mola: desenha a curva real de um oscilador amortecido */
       const spring = (z, w) => { const p = []; for (let i = 0; i <= 40; i++) { const t = i / 40, d = w * Math.sqrt(1 - z * z); p.push((1 - Math.exp(-z * w * t) * (Math.cos(d * t) + z * w / d * Math.sin(d * t))).toFixed(4)); } p[40] = 1; return "linear(" + p.join(",") + ")"; };
       const SP = spring(.52, 15), SOFT = spring(.72, 11), run = (el, k, o) => el.animate(k, { duration: calm ? 1 : 700, easing: SP, fill: "both", ...o, ...(calm ? { delay: 0, duration: 1 } : {}) });
-      let on = false, busy = false, left = 5, clicks = 0, idle, anims = [], show = false, slots = [], st = "cpf", prev = "";
+      let on = false, busy = false, left = 5, clicks = 0, ref = "", app = null, idle, anims = [], show = false, slots = [], st = "cpf", prev = "";
       const phone = /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1100);
+      try { app = localStorage.getItem("kbi:a"); } catch {}
       /* o mesmo campo recebe o CPF e depois o codigo */
       function stage(n) {
         st = n; const c = n === "code", k = c ? 6 : 11; input.value = ""; prev = ""; show = false; eye.setAttribute("aria-pressed", "false"); box.classList.toggle("cpf", !c); box.classList.remove("err", "has"); row.style.setProperty("--n", k);
-        slots.forEach(x => x.remove()); slots = Array.from({ length: k }, () => row.insertBefore(document.createElement("span"), ph)); ph.textContent = c ? "Digite o código de autenticação" : "Digite seu CPF"; input.setAttribute("aria-label", ph.textContent); input.autocomplete = c ? "one-time-code" : "off"; auth.hidden = !c || !phone;
+        slots.forEach(x => x.remove()); slots = Array.from({ length: k }, () => row.insertBefore(document.createElement("span"), ph)); ph.textContent = c ? "Digite o código de autenticação" : "Digite seu CPF"; input.setAttribute("aria-label", ph.textContent); input.autocomplete = c ? "one-time-code" : "off"; auth.hidden = !c || !phone; auth.classList.toggle("mini", app != null); if (!c) sosB.hidden = true;
         if (c && phone) run(auth, [{ scale: .6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 750, delay: 120 }); run(ph, [{ transform: "translateY(26px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 750, fill: "backwards" });
       }
 
@@ -2621,29 +2663,32 @@
         if (r.ok) {
           msg.textContent = ""; if (c) { ticket = r.t; return win(); } cpf = v;
           await Promise.all(slots.map((x, i) => run(x, [{ transform: "none", opacity: 1 }, { transform: "translateY(8px)", opacity: 1, offset: .3 }, { transform: "translateY(-54px)", opacity: 0 }], { duration: 380, delay: i * 18, easing: "cubic-bezier(.5,0,.8,.5)" }).finished));
-          stage("code"); busy = false; input.focus({ preventScroll: true }); return;
+          stage("code"); busy = false; if (phone) input.blur(); else input.focus({ preventScroll: true }); return;
         }
+        if (r.ref) { ref = r.ref; sosB.hidden = false; }
         if (r.locked) left = 0; else if (r.left == null) { box.classList.add("err"); msg.textContent = r.error; await shake(); busy = false; return; } else left = r.left;
         prev = ""; box.classList.add("err"); await shake(); fall(); input.value = ""; draw(); busy = false; if (left <= 0) return lock();
-        msg.textContent = (c ? "Código incorreto. Confira com cuidado o aplicativo autenticador." : "Não encontramos este CPF.") + ` Você ainda tem ${left} ${left === 1 ? "tentativa" : "tentativas"}. Precisa de ajuda? Fale com a Kupim.`; pointTo(); input.focus({ preventScroll: true });
+        msg.textContent = (c ? "Código incorreto. Confira com cuidado o aplicativo autenticador." : "Não encontramos este CPF.") + ` Você ainda tem ${left} ${left === 1 ? "tentativa" : "tentativas"}. `; pointTo(); input.focus({ preventScroll: true });
       }
 
       /* abrir o autenticador: o primeiro toque escolhe, segurar 3 s troca */
       const APPS = [["Google Authenticator", "googleauthenticator", "com.google.android.apps.authenticator2"], ["Microsoft Authenticator", "msauthv2", "com.azure.authenticator"], ["Authy", "authy", "com.authy.authy"]];
-      let app = null; try { app = localStorage.getItem("kbi:a"); } catch {}
-      const openApp = n => { const [, u, k] = APPS[n]; location.href = /Android/i.test(navigator.userAgent) ? `intent://#Intent;scheme=${u};package=${k};S.browser_fallback_url=${encodeURIComponent("https://play.google.com/store/apps/details?id=" + k)};end` : u + "://"; };
+      
+      const openApp = n => { const [, u, k] = APPS[n]; location.href = /Android/i.test(navigator.userAgent) ? `intent://#Intent;scheme=${u};package=${k};S.browser_fallback_url=${encodeURIComponent("https://play.google.com/store/apps/details?id=" + k)};end` : u + "://"; setTimeout(() => { if (!document.hidden) msg.textContent = "Não abriu? Segure o botão para escolher outro aplicativo."; }, 2500); };
       function pick() {
         const d = document.createElement("dialog"); d.className = "kp-sheet"; d.setAttribute("aria-label", "Aplicativo autenticador"); d.innerHTML = "<h2>Qual aplicativo você usa?</h2><p>Vamos lembrar da escolha neste aparelho.</p>" + APPS.map((x, i) => `<button type="button" data-n="${i}" aria-pressed="${app === String(i)}">${x[0]}</button>`).join("") + '<button type="button">Fechar</button>';
-        d.onclick = e => { const b = e.target.closest("button"); if (!b && e.target !== d) return; d.close(); if (b?.dataset.n) { app = b.dataset.n; try { localStorage.setItem("kbi:a", app); } catch {} openApp(app); } }; d.onclose = () => d.remove(); document.body.append(d); d.showModal();
+        d.onclick = e => { const b = e.target.closest("button"); if (!b && e.target !== d) return; d.close(); if (b?.dataset.n) { app = b.dataset.n; try { localStorage.setItem("kbi:a", app); } catch {} auth.classList.add("mini"); openApp(app); } }; d.onclose = () => d.remove(); document.body.append(d); d.showModal();
       }
       let ht, held = false; const stop = () => { clearTimeout(ht); auth.classList.remove("hold"); }, press = () => { held = false; if (app == null) return; auth.classList.add("hold"); ht = setTimeout(() => { held = true; stop(); pick(); }, 3000); };
       auth.addEventListener("pointerdown", press); ["pointerup", "pointerleave", "pointercancel", "keyup"].forEach(k => auth.addEventListener(k, stop)); auth.addEventListener("contextmenu", e => e.preventDefault()); auth.addEventListener("keydown", e => { if (!e.repeat && (e.key === "Enter" || e.key === " ")) press(); });
       auth.addEventListener("click", () => { if (held) { held = false; return; } APPS[app] ? openApp(app) : pick(); });
-      function lock() { input.disabled = true; input.blur(); box.classList.add("lock"); auth.hidden = true; document.body.classList.add("kp-lock"); msg.textContent = "Acesso bloqueado neste aparelho. Fale com a Kupim para liberar."; pointTo(); }
+      function lock() { input.disabled = true; input.blur(); box.classList.add("lock"); auth.hidden = true; document.body.classList.add("kp-lock"); msg.textContent = "Acesso bloqueado neste aparelho. Só a Kupim pode liberar." + (ref ? " Ref. " + ref : ""); sosB.hidden = false; pointTo(); }
+      /* uma mensagem unica, com o protocolo que aparece no painel */
+      sosB.addEventListener("click", async () => { if (!ref) ref = (await call("ref", {})).ref || ""; location.href = "https://wa.me/5581999780808?text=" + encodeURIComponent("Olá! Vim pelo site da Kupim Digital e preciso de ajuda para acessar o Portal do Cliente.\nMeu nome é: " + (ref ? "\nRef. " + ref : "")); });
 
       /* seta animada ate o botao de contato */
       function pointTo() {
-        const m = msg.getBoundingClientRect(), b = talk.getBoundingClientRect(), f = box.querySelector(".kp-field").getBoundingClientRect(), x2 = b.left + b.width * .5, y2 = b.bottom + 16, x1 = Math.min(f.right - 24, x2 - 20), y1 = f.top - 14, cx = x1 + (x2 - x1) * .05, cy = y2 + (y1 - y2) * .25, a = Math.atan2(y2 - cy, x2 - cx), h = 15, [p, q] = arrow.querySelectorAll("path");
+        const m = msg.getBoundingClientRect(), b = talk.getBoundingClientRect(), f = box.querySelector(".kp-field").getBoundingClientRect(), x2 = b.left + b.width * .5, y2 = b.bottom + 16, sb = sosB.hidden ? null : sosB.getBoundingClientRect(), x1 = sb ? Math.min(innerWidth - 26, Math.max(sb.right + 34, x2 + 10)) : Math.min(f.right - 24, x2 - 20), y1 = f.top - 14, cx = x1 + (x2 - x1) * .05, cy = y2 + (y1 - y2) * .25, a = Math.atan2(y2 - cy, x2 - cx), h = 15, [p, q] = arrow.querySelectorAll("path");
         if (y1 - y2 < 40) return; p.setAttribute("d", `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`); q.setAttribute("d", `M${x2 - h * Math.cos(a - .55)} ${y2 - h * Math.sin(a - .55)}L${x2} ${y2}L${x2 - h * Math.cos(a + .55)} ${y2 - h * Math.sin(a + .55)}`);
         arrow.removeAttribute("hidden"); arrow.style.display = ""; [p, q].forEach((e, i) => { const n = e.getTotalLength(); e.style.strokeDasharray = n; run(e, [{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: i ? 200 : 520, delay: i ? 480 : 0, easing: "cubic-bezier(.45,0,.3,1)" }); });
         if (!calm) arrow.animate([{ translate: "0 0" }, { translate: "3px -8px" }, { translate: "0 0" }], { duration: 900, delay: 760, iterations: 3, easing: "ease-in-out" });
@@ -2664,13 +2709,13 @@
         await Promise.all(F.map((o, i) => run(o.e, [{ transform: `translate(${o.x}px,${o.y}px)` }, { transform: `translate(${o.x + (o.x - X) * .12}px,${o.y - 20}px) rotate(-20deg)`, offset: .3 }, { transform: `translate(${X}px,${Y}px) rotate(180deg) scale(.5)` }], { duration: 620, delay: i * 45, easing: "cubic-bezier(.5,0,.7,.6)" }).finished));
         F.forEach(o => o.e.remove()); const p = document.createElement("div"); p.innerHTML = '<svg class="kp-plus" viewBox="0 0 60 60"><path d="M20 0h20v20h20v20H40v20H20V40H0V20h20Z"/></svg>'; const e = p.firstChild; document.body.append(e);
         await run(e, [{ scale: .3, rotate: "-90deg" }, { scale: 1, rotate: "0deg" }], { duration: 620 }).finished; const S = Math.hypot(innerWidth, innerHeight) / 20 * 1.6;
-        await run(e, [{ scale: 1 }, { scale: .8, offset: .22 }, { scale: S }], { duration: 760, easing: "cubic-bezier(.7,0,.6,1)" }).finished; end.hidden = false; e.remove(); const bi = end.querySelector(".kp-bi"); run(bi, [{ scale: .6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 700 }); run(end.querySelector("p"), [{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }], { duration: 500, delay: 1300, easing: SOFT }); await wait(520); bi.classList.add("on"); await wait(1700); location.href = PORTAL + "/chegada#" + ticket;
+        await run(e, [{ scale: 1 }, { scale: .8, offset: .22 }, { scale: S }], { duration: 760, easing: "cubic-bezier(.7,0,.6,1)" }).finished; end.hidden = false; e.remove(); const bi = end.querySelector(".kp-bi"); run(bi, [{ scale: .6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 700 }); run(end.querySelector("p"), [{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }], { duration: 500, delay: 1300, easing: SOFT }); await wait(520); bi.classList.add("on"); await wait(1700); const u = portal() + "/chegada#" + ticket; if (window.kbiGo) await kbiGo(u); else location.href = u;
       }
       addEventListener("pageshow", e => { if (e.persisted && !end.hidden) location.reload(); });
 
       /* teclado do celular: o campo e o CANCELAR ficam acima dele */
       const vv = window.visualViewport;
-      function place() { if (!vv) return; const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); box.style.setProperty("--kb", kb + "px"); box.style.height = vv.height + "px"; box.style.top = vv.offsetTop + "px"; if (!arrow.hasAttribute("hidden")) pointTo(); }
+      function place() { if (!vv) return; const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); box.style.setProperty("--kb", kb + "px"); box.classList.toggle("kbd", kb > 120 || vv.height < innerHeight - 120); box.style.height = vv.height + "px"; box.style.top = vv.offsetTop + "px"; if (!arrow.hasAttribute("hidden")) pointTo(); }
       vv?.addEventListener("resize", place); vv?.addEventListener("scroll", place); hideArrow();
     })();
   </script>
